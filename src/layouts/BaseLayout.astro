@@ -18,20 +18,48 @@ const siteName = 'al-research';
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      (() => {
+        const saved = localStorage.getItem('theme');
+        const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = saved ?? (prefersDark ? 'dark' : 'light');
+      })();
+    </script>
     <title>{title === siteName ? siteName : `${title} · ${siteName}`}</title>
   </head>
   <body class="min-h-screen flex flex-col">
     <header class="mx-auto w-full max-w-5xl px-6 pt-12 pb-8 md:px-10">
       <div class="flex items-baseline justify-between">
         <a href="/" class="text-xl tracking-tight no-underline">{siteName}</a>
-        <nav class="meta flex gap-6">
+        <nav class="meta flex items-baseline gap-6">
           <a href="/contact" class="no-underline hover:text-accent">Contact</a>
+          <button id="theme-toggle" type="button" class="meta cursor-pointer bg-transparent p-0 hover:text-accent">
+            <span data-theme-label>Dark</span>
+          </button>
         </nav>
       </div>
     </header>
     <main class="mx-auto w-full max-w-5xl flex-1 px-6 md:px-10">
       <slot />
     </main>
+    <script>
+      const toggle = document.getElementById('theme-toggle');
+      const label = toggle?.querySelector('[data-theme-label]');
+
+      const syncLabel = () => {
+        const isDark = document.documentElement.dataset.theme === 'dark';
+        if (label) label.textContent = isDark ? 'Light' : 'Dark';
+        toggle?.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+      };
+
+      syncLabel();
+      toggle?.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem('theme', next);
+        syncLabel();
+      });
+    </script>
     <footer class="mx-auto mt-24 w-full max-w-5xl px-6 md:px-10">
       <div class="border-t border-rule pt-8 pb-12">
         <p class="meta">© {new Date().getFullYear()} {siteName}</p>
