@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
+import PostSearch from '../components/PostSearch.astro';
 import { getPublishedPosts, getTopics, searchText } from '../lib/topics';
-import { ArrowUpRight, FolderOpen, Search } from '@lucide/astro';
+import { ArrowUpRight, FolderOpen } from '@lucide/astro';
 
 const posts = await getPublishedPosts();
 const topics = getTopics(posts);
@@ -17,20 +18,7 @@ const searchable = posts.map((post) => ({ post, text: searchText(post) }));
     </p>
   </section>
 
-  <section class="pb-12">
-    <label for="post-search" class="meta mb-3 block">Search all entries</label>
-    <div class="relative max-w-[60ch]">
-      <Search size={18} class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-soft" aria-hidden="true" />
-      <input
-        id="post-search"
-        type="search"
-        autocomplete="off"
-        placeholder="Search titles, abstracts, and content"
-        class="w-full rounded-xl border border-card-edge bg-card py-3 pl-11 pr-4 text-base text-ink placeholder:text-ink-soft focus:border-accent focus:outline-none"
-      />
-    </div>
-    <p id="search-status" class="meta mt-3" aria-live="polite"></p>
-  </section>
+  <PostSearch label="Search all entries" list="results" show="results" hide="topics" />
 
   <div id="topics" class="pb-24">
     {
@@ -61,35 +49,9 @@ const searchable = posts.map((post) => ({ post, text: searchText(post) }));
   </div>
 
   <section id="results" class="pb-24" hidden>
-    <p id="no-results" class="meta mb-8" hidden>No entries match your search.</p>
     <ol class="grid gap-10 md:grid-cols-2 md:gap-12">
       {searchable.map(({ post, text }) => <PostCard post={post} searchText={text} />)}
     </ol>
   </section>
 </BaseLayout>
 
-<script>
-  const input = document.getElementById('post-search') as HTMLInputElement;
-  const topics = document.getElementById('topics')!;
-  const results = document.getElementById('results')!;
-  const status = document.getElementById('search-status')!;
-  const noResults = document.getElementById('no-results')!;
-  const items = Array.from(results.querySelectorAll<HTMLElement>('li[data-search]'));
-
-  input.addEventListener('input', () => {
-    const terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const active = terms.length > 0;
-    let shown = 0;
-
-    for (const item of items) {
-      const match = !active || terms.every((term) => item.dataset.search!.includes(term));
-      item.hidden = !match;
-      if (match) shown++;
-    }
-
-    topics.hidden = active;
-    results.hidden = !active;
-    noResults.hidden = !active || shown > 0;
-    status.textContent = active ? `${shown} ${shown === 1 ? 'result' : 'results'}` : '';
-  });
-</script>
