@@ -1,0 +1,65 @@
+<form
+  id="subscribe-form"
+  class="flex flex-col gap-4 max-w-[52ch]"
+  action="https://api.web3forms.com/submit"
+  method="POST"
+>
+  <input type="hidden" name="access_key" value={import.meta.env.PUBLIC_WEB3FORMS_KEY} />
+  <input type="hidden" name="subject" value="New al-research subscriber" />
+  <input type="hidden" name="from_name" value="al-research" />
+  <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+  <label for="subscribe-email" class="meta">Get new entries by email</label>
+  <div class="flex flex-col gap-3 sm:flex-row">
+    <input
+      id="subscribe-email"
+      type="email"
+      name="email"
+      required
+      autocomplete="email"
+      placeholder="you@example.com"
+      class="flex-1 border-b border-ink bg-transparent px-0 py-2 font-serif text-lg placeholder:text-ink-soft/60 focus:border-accent focus:outline-none"
+    />
+    <button
+      type="submit"
+      class="meta cursor-pointer border border-ink px-5 py-2 text-ink hover:border-accent hover:text-accent disabled:cursor-wait disabled:opacity-60"
+    >
+      Subscribe
+    </button>
+  </div>
+  <p id="subscribe-status" class="meta min-h-[1.25em]" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  const form = document.getElementById('subscribe-form') as HTMLFormElement | null;
+  const status = document.getElementById('subscribe-status');
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!status) return;
+
+    const submit = form.querySelector('button') as HTMLButtonElement;
+    submit.disabled = true;
+    status.textContent = 'Sending…';
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form),
+      });
+      const result = await response.json();
+
+      if (result.success) {
+        form.reset();
+        status.textContent = 'Subscribed!';
+      } else {
+        status.textContent = result.message || 'Something went wrong. Please try again.';
+      }
+    } catch {
+      status.textContent = 'Network error. Please try again.';
+    } finally {
+      submit.disabled = false;
+    }
+  });
+</script>
