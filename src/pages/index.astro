@@ -23,8 +23,8 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
     ) : (
       <ol class="grid gap-10 pb-24 md:grid-cols-2 md:gap-12">
         {posts.map((post) => (
-          <li class="flex">
-            <article class="relative flex w-full flex-col gap-4 rounded-2xl border border-card-edge bg-card p-7 shadow-[0_2px_8px_rgba(0,0,0,0.08)] transition duration-200 ease-out before:absolute before:inset-0 before:-z-10 before:translate-x-[-8px] before:translate-y-[8px] before:-rotate-[1.5deg] before:rounded-2xl before:border before:border-card-edge before:bg-card-edge before:content-[''] hover:-translate-y-0.5 hover:shadow-[0_8px_22px_rgba(0,0,0,0.12)] md:p-8">
+          <li class="relative isolate flex before:absolute before:inset-0 before:-z-10 before:translate-x-[-8px] before:translate-y-[8px] before:-rotate-[1.5deg] before:rounded-2xl before:border before:border-card-edge before:bg-card-edge before:content-['']">
+            <article class="relative flex w-full flex-col gap-4 rounded-2xl border border-card-edge bg-card p-7 shadow-[0_2px_8px_rgba(0,0,0,0.08)] transition duration-200 ease-out hover:-translate-y-0.5 hover:shadow-[0_8px_22px_rgba(0,0,0,0.12)] md:p-8">
               <time class="meta flex items-center gap-2" datetime={isoDate(post.data.pubDate)}>
                 <Calendar size={14} aria-hidden="true" />
                 {formatDate(post.data.pubDate)}
