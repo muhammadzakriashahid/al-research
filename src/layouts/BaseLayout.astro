@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { Mail, Moon, Sun } from '@lucide/astro';
 
 interface Props {
   title: string;
@@ -32,9 +33,13 @@ const siteName = 'al-research';
       <div class="flex items-baseline justify-between">
         <a href="/" class="text-xl tracking-tight no-underline">{siteName}</a>
         <nav class="meta flex items-baseline gap-6">
-          <a href="/contact" class="no-underline hover:text-accent">Contact</a>
-          <button id="theme-toggle" type="button" class="meta cursor-pointer bg-transparent p-0 hover:text-accent">
-            <span data-theme-label>Dark</span>
+          <a href="/contact" class="flex items-center gap-1.5 no-underline hover:text-accent">
+            <Mail size={16} aria-hidden="true" />
+            <span>Contact</span>
+          </a>
+          <button id="theme-toggle" type="button" class="flex cursor-pointer items-center bg-transparent p-0 hover:text-accent">
+            <span data-icon="sun" class="flex"><Sun size={18} aria-hidden="true" /></span>
+            <span data-icon="moon" class="flex"><Moon size={18} aria-hidden="true" /></span>
           </button>
         </nav>
       </div>
@@ -44,11 +49,9 @@ const siteName = 'al-research';
     </main>
     <script>
       const toggle = document.getElementById('theme-toggle');
-      const label = toggle?.querySelector('[data-theme-label]');
 
       const syncLabel = () => {
         const isDark = document.documentElement.dataset.theme === 'dark';
-        if (label) label.textContent = isDark ? 'Light' : 'Dark';
         toggle?.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
       };
 
@@ -60,6 +63,14 @@ const siteName = 'al-research';
         syncLabel();
       });
     </script>
+    <style>
+      :root[data-theme='dark'] [data-icon='moon'] {
+        display: none;
+      }
+      :root[data-theme='light'] [data-icon='sun'] {
+        display: none;
+      }
+    </style>
     <footer class="mx-auto mt-24 w-full max-w-5xl px-6 md:px-10">
       <div class="border-t border-rule pt-8 pb-12">
         <p class="meta">© {new Date().getFullYear()} {siteName}</p>
