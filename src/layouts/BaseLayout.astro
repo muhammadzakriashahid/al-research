@@ -33,14 +33,7 @@ const driveUrl = 'https://drive.google.com/drive/folders/1Mc2e2LyruDaC3H_V6K3JIA
   <body class="min-h-screen flex flex-col">
     <header class="mx-auto w-full max-w-5xl px-6 pt-12 pb-8 md:px-10">
       <div class="flex items-baseline justify-between">
-        <a href="/" class="-ml-1 flex items-center gap-1.5 text-xl tracking-tight no-underline">
-          <svg viewBox="0 0 160 160" class="h-7 w-7" aria-hidden="true">
-            <rect x="4" y="4" width="152" height="152" rx="34" class="fill-ink" />
-            <text x="80" y="104" text-anchor="middle" font-family="Georgia, serif" font-size="72" letter-spacing="-2" class="fill-paper">ar</text>
-            <circle cx="122" cy="46" r="7" class="fill-accent" />
-          </svg>
-          {siteName}
-        </a>
+        <a href="/" class="text-xl tracking-tight no-underline">{siteName}</a>
         <nav class="meta flex items-baseline gap-6">
           <a href="/contact" class="flex items-center gap-1.5 no-underline hover:text-accent">
             <Mail size={16} aria-hidden="true" />
@@ -105,7 +98,14 @@ const driveUrl = 'https://drive.google.com/drive/folders/1Mc2e2LyruDaC3H_V6K3JIA
     <footer class="mx-auto mt-24 w-full max-w-5xl px-6 md:px-10">
       <div class="grid gap-12 border-t border-rule pt-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
-          <p class="text-xl tracking-tight">{siteName}</p>
+          <p class="flex items-center gap-2.5 text-xl tracking-tight">
+            <svg viewBox="0 0 160 160" class="h-7 w-7" aria-hidden="true">
+              <rect x="4" y="4" width="152" height="152" rx="34" class="fill-ink" />
+              <text x="80" y="104" text-anchor="middle" font-family="Georgia, serif" font-size="72" letter-spacing="-2" class="fill-paper">ar</text>
+              <circle cx="122" cy="46" r="7" class="fill-accent" />
+            </svg>
+            {siteName}
+          </p>
           <p class="mt-4 max-w-[30ch] text-ink-soft">
             Working notes, sources, and conclusions, published as they are finished.
           </p>
