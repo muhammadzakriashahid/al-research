@@ -1,0 +1,191 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const colors = [
+  { name: 'Paper', token: 'paper', use: 'Page background', light: '#f5f2ea', dark: '#171613' },
+  { name: 'Ink', token: 'ink', use: 'Headings and body text', light: '#1d1c1a', dark: '#ece8df' },
+  { name: 'Ink soft', token: 'ink-soft', use: 'Secondary text, metadata', light: '#57534b', dark: '#a39d90' },
+  { name: 'Rule', token: 'rule', use: 'Dividers and borders', light: '#d6cfbf', dark: '#3a372f' },
+  { name: 'Accent', token: 'accent', use: 'Links, hover, required markers', light: '#7a2e1f', dark: '#e8907a' },
+  { name: 'Card', token: 'card', use: 'Post card surface', light: '#ffffff', dark: '#22201b' },
+  { name: 'Card edge', token: 'card-edge', use: 'Card border and stacked layer', light: '#e7e4dd', dark: '#3a372f' },
+  { name: 'Code', token: 'pre', use: 'Code block background', light: '#ebe6d9', dark: '#27241f' },
+];
+
+const sections = [
+  { id: 'colour', label: '01', title: 'Colour' },
+  { id: 'typography', label: '02', title: 'Typography' },
+  { id: 'layout', label: '03', title: 'Layout and spacing' },
+  { id: 'shape', label: '04', title: 'Shape and elevation' },
+  { id: 'components', label: '05', title: 'Components' },
+  { id: 'icons', label: '06', title: 'Icons' },
+];
+---
+
+<BaseLayout title="Design guide" description="Colours, typography, spacing and components used on this site.">
+  <article class="pt-8 pb-24">
+    <p class="meta">Design guide</p>
+    <h1 class="mt-4 max-w-[22ch] text-4xl leading-[1.15] md:text-5xl">How this site is built</h1>
+    <p class="mt-6 max-w-[60ch] text-lg text-ink-soft">
+      The reference for the tokens, type, and components behind every page. Colours are defined once
+      in the theme and used through their names, so the light and dark themes stay in sync.
+    </p>
+
+    <nav aria-label="On this page" class="meta mt-10 flex flex-wrap gap-x-6 gap-y-2 border-y border-rule py-4">
+      {sections.map((s) => (
+        <a href={`#${s.id}`} class="no-underline hover:text-accent">{s.label} {s.title}</a>
+      ))}
+    </nav>
+
+    <section id="colour" class="scroll-mt-10 pt-16">
+      <p class="meta">01</p>
+      <h2 class="mt-2 text-3xl">Colour</h2>
+      <p class="mt-4 max-w-[60ch] text-ink-soft">
+        Swatches follow the theme toggle in the header. Hex values are listed for light and dark.
+      </p>
+      <ul class="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2">
+        {colors.map((c) => (
+          <li class="flex flex-col gap-3">
+            <div class="h-20 rounded-xl border border-card-edge" style={`background-color: var(--color-${c.token})`} />
+            <div>
+              <p class="font-serif text-lg">{c.name}</p>
+              <p class="meta">--color-{c.token}</p>
+              <p class="mt-2 text-ink-soft">{c.use}</p>
+              <p class="meta mt-1">Light {c.light} · Dark {c.dark}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="typography" class="scroll-mt-10 border-t border-rule pt-16 mt-16">
+      <p class="meta">02</p>
+      <h2 class="mt-2 text-3xl">Typography</h2>
+      <p class="mt-4 max-w-[60ch] text-ink-soft">
+        Two families only. Source Serif 4 carries the reading text, and IBM Plex Mono handles metadata,
+        dates, tags, and code.
+      </p>
+
+      <div class="mt-10 grid gap-10 md:grid-cols-2">
+        <div>
+          <p class="meta">Source Serif 4 · headings and body</p>
+          <p class="mt-2 text-ink-soft">Regular 400, italic available</p>
+          <p class="mt-6 font-serif text-[2.75rem] leading-[1.15] tracking-tight">Display</p>
+          <p class="meta mt-1">text-5xl · 48px · 1.15 · -0.02em</p>
+          <p class="mt-6 font-serif text-3xl leading-snug">Section heading</p>
+          <p class="meta mt-1">text-3xl · 30px · snug</p>
+          <p class="mt-6 font-serif text-2xl leading-snug">Card title</p>
+          <p class="meta mt-1">text-2xl · 24px · snug</p>
+          <p class="mt-6 font-serif text-lg leading-relaxed text-ink-soft">
+            Lead paragraph. Used for intros and abstracts.
+          </p>
+          <p class="meta mt-1">text-lg · 18px · relaxed</p>
+          <p class="mt-6">Body text, set in the reading view with comfortable line length and a 1.7 line height for long-form notes.</p>
+          <p class="meta mt-1">base · 17px · 1.7</p>
+        </div>
+        <div>
+          <p class="meta">IBM Plex Mono · metadata</p>
+          <p class="mt-2 text-ink-soft">Regular 400</p>
+          <p class="meta mt-6 text-base">29 Nov 2026 · Label text</p>
+          <p class="meta mt-1">text-[0.8125rem] · 13px · 0.01em tracking</p>
+          <p class="mt-6">Inline code uses <code>const x = 1;</code> at 0.875em.</p>
+          <p class="meta mt-1">code · 0.875em</p>
+          <p class="meta mt-6 text-accent">Required marker and hover</p>
+          <p class="meta mt-1">accent colour on hover</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="layout" class="scroll-mt-10 border-t border-rule pt-16 mt-16">
+      <p class="meta">03</p>
+      <h2 class="mt-2 text-3xl">Layout and spacing</h2>
+      <dl class="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-2">
+        <div>
+          <dt class="meta">Container</dt>
+          <dd class="mt-1">max-w-5xl (1024px), centred</dd>
+        </div>
+        <div>
+          <dt class="meta">Gutters</dt>
+          <dd class="mt-1">24px on mobile, 40px from md up</dd>
+        </div>
+        <div>
+          <dt class="meta">Card grid</dt>
+          <dd class="mt-1">two columns from md, gap 48px</dd>
+        </div>
+        <div>
+          <dt class="meta">Card padding</dt>
+          <dd class="mt-1">28px, 32px from md</dd>
+        </div>
+        <div>
+          <dt class="meta">Section rhythm</dt>
+          <dd class="mt-1">64px between sections, 96px before footer</dd>
+        </div>
+        <div>
+          <dt class="meta">Reading width</dt>
+          <dd class="mt-1">68ch for articles and forms, 60ch for intros</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="shape" class="scroll-mt-10 border-t border-rule pt-16 mt-16">
+      <p class="meta">04</p>
+      <h2 class="mt-2 text-3xl">Shape and elevation</h2>
+      <div class="mt-10 grid gap-10 sm:grid-cols-3">
+        <div>
+          <div class="h-24 rounded-2xl border border-card-edge bg-card shadow-[0_2px_8px_rgba(0,0,0,0.08)]"></div>
+          <p class="meta mt-3">Resting · rounded-2xl · 0 2px 8px</p>
+        </div>
+        <div>
+          <div class="h-24 rounded-2xl border border-card-edge bg-card shadow-[0_8px_22px_rgba(0,0,0,0.12)]"></div>
+          <p class="meta mt-3">Hover · 0 8px 22px · lifts 2px</p>
+        </div>
+        <div>
+          <div class="h-24 border border-rule"></div>
+          <p class="meta mt-3">Rules · 1px, no radius</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="components" class="scroll-mt-10 border-t border-rule pt-16 mt-16">
+      <p class="meta">05</p>
+      <h2 class="mt-2 text-3xl">Components</h2>
+
+      <div class="mt-10 grid gap-12 md:grid-cols-2">
+        <div class="flex flex-col gap-4">
+          <p class="meta">Button</p>
+          <div>
+            <span class="meta inline-block cursor-pointer border border-ink px-5 py-2 text-ink hover:border-accent hover:text-accent">Send message</span>
+          </div>
+          <p class="meta">Text link</p>
+          <p>A <a href="/contact" class="underline decoration-accent decoration-1 underline-offset-4 hover:text-accent">link inside body text</a> underlines in accent colour.</p>
+          <p class="meta">Field</p>
+          <p class="border-b border-ink py-2 font-serif text-lg text-ink-soft">What is this about?</p>
+          <p class="meta">Field, focused</p>
+          <p class="border-b border-accent py-2 font-serif text-lg">Title typed here</p>
+        </div>
+
+        <div class="flex flex-col gap-4">
+          <p class="meta">Post card</p>
+          <div class="relative isolate flex before:absolute before:inset-0 before:-z-10 before:translate-x-[-8px] before:translate-y-[8px] before:-rotate-[1.5deg] before:rounded-2xl before:border before:border-card-edge before:bg-card-edge before:content-['']">
+            <div class="relative flex w-full flex-col gap-4 rounded-2xl border border-card-edge bg-card p-7 shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
+              <p class="meta flex items-center gap-2">Date</p>
+              <p class="font-serif text-2xl leading-snug">Card title</p>
+              <p class="max-w-[52ch] text-ink-soft">Abstract text sits in ink-soft, about two lines long.</p>
+              <p class="meta mt-auto pt-2">#tag #tag</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="icons" class="scroll-mt-10 border-t border-rule pt-16 mt-16">
+      <p class="meta">06</p>
+      <h2 class="mt-2 text-3xl">Icons</h2>
+      <p class="mt-4 max-w-[60ch] text-ink-soft">
+        Lucide icons, 2px stroke, at 14px beside metadata, 16px in the header, and 22px on cards.
+        Icons are decorative, so they are marked <code>aria-hidden</code>. The GitHub mark is the
+        standard brand glyph and is used in the footer.
+      </p>
+    </section>
+  </article>
+</BaseLayout>
