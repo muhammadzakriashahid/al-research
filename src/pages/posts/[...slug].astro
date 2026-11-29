@@ -1,7 +1,9 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ArrowLeft } from '@lucide/astro';
 import { formatDate, isoDate } from '../../lib/format';
+import { slugify } from '../../lib/topics';
 
 export async function getStaticPaths() {
   const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
@@ -25,6 +27,13 @@ const { Content } = await render(post);
 
 <BaseLayout title={post.data.title} description={post.data.abstract}>
   <article class="pt-10 pb-16 md:pt-16">
+    <a
+      href={`/topics/${slugify(post.data.category)}/`}
+      class="meta mb-10 inline-flex items-center gap-1.5 no-underline hover:text-accent"
+    >
+      <ArrowLeft size={16} aria-hidden="true" />
+      <span>Back to {post.data.category}</span>
+    </a>
     <header class="max-w-[68ch]">
       <h1 class="text-4xl leading-[1.15] md:text-5xl">{post.data.title}</h1>
       <p class="mt-6 text-xl leading-relaxed text-ink-soft">{post.data.abstract}</p>
