@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPublishedPosts, getTopics } from '../../lib/topics';
+import { ArrowLeft } from '@lucide/astro';
+
+export async function getStaticPaths() {
+  const topics = getTopics(await getPublishedPosts());
+  return topics.map((topic) => ({
+    params: { topic: topic.slug },
+    props: { name: topic.name, posts: topic.posts },
+  }));
+}
+
+const { name, posts } = Astro.props;
+const count = posts.length;
+---
+
+<BaseLayout title={name} description={`Entries on ${name}.`}>
+  <section class="pt-10 pb-16 md:pt-16">
+    <a href="/" class="meta inline-flex items-center gap-2 no-underline hover:text-accent">
+      <ArrowLeft size={14} aria-hidden="true" />
+      All topics
+    </a>
+    <p class="meta mt-10">Topic · {count} {count === 1 ? 'entry' : 'entries'}</p>
+    <h1 class="mt-4 max-w-[22ch] text-4xl leading-[1.15] md:text-5xl">{name}</h1>
+  </section>
+
+  <ol class="grid gap-10 pb-24 md:grid-cols-2 md:gap-12">
+    {posts.map((post) => <PostCard post={post} />)}
+  </ol>
+</BaseLayout>

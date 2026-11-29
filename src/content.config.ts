@@ -7,6 +7,7 @@ const posts = defineCollection({
     title: z.string(),
     pubDate: z.coerce.date(),
     abstract: z.string(),
+    category: z.string().default('General'),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
   }),

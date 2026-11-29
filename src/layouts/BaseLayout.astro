@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { Mail, Moon, Sun } from '@lucide/astro';
+import { FolderOpen, Mail, Moon, Sun } from '@lucide/astro';
 
 interface Props {
   title: string;
@@ -10,6 +10,7 @@ interface Props {
 const { title, description = 'Research notes and findings.' } = Astro.props;
 const siteName = 'al-research';
 const repoUrl = 'https://github.com/muhammadzakriashahid/al-research';
+const driveUrl = 'https://drive.google.com/drive/folders/1Mc2e2LyruDaC3H_V6K3JIArWpn3_pJQV?usp=drive_link';
 ---
 
 <!doctype html>
@@ -99,6 +100,10 @@ const repoUrl = 'https://github.com/muhammadzakriashahid/al-research';
           </a>
           <a href="https://astro.build" target="_blank" rel="noopener noreferrer" class="no-underline hover:text-accent">Astro</a>
           <a href="https://tailwindcss.com" target="_blank" rel="noopener noreferrer" class="no-underline hover:text-accent">Tailwind CSS</a>
+          <a href={driveUrl} target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 no-underline hover:text-accent">
+            <FolderOpen size={16} aria-hidden="true" />
+            Research sources
+          </a>
         </nav>
       </div>
       <div class="meta mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-rule py-8">
