@@ -1,0 +1,15 @@
+---
+interface Props {
+  narrator: string;
+}
+
+const { narrator } = Astro.props;
+---
+
+<div class="space-y-2">
+  <p class="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-ink-soft">Translation</p>
+  <div class="border-l-2 border-rule pl-4">
+    <p class="meta">{narrator}</p>
+    <p class="mt-1 inline-block bg-[#d9efe1] px-1.5 py-0.5 font-serif font-semibold text-[#1f5c3f]"><slot /></p>
+  </div>
+</div>
