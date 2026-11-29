@@ -3,6 +3,7 @@ title: "Notes on Lightweight Research Publishing"
 pubDate: 2026-11-29
 abstract: "A short sample entry to verify the posts collection: why a plain Markdown pipeline is enough for working notes and findings."
 tags: ["research", "notes"]
+category: "Islam"
 draft: false
 ---
 
