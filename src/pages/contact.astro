@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+---
+
+<BaseLayout title="Contact" description="Get in touch.">
+  <article class="mx-auto max-w-[68ch] pt-8 pb-24">
+    <p class="meta">Contact</p>
+    <h1 class="mt-4 font-serif text-4xl leading-tight tracking-tight">Get in touch</h1>
+    <p class="mt-6 font-serif text-lg leading-relaxed text-ink-soft">
+      Questions, corrections, or a research lead you want to share? Write a few lines below and
+      leave your email so I can reply. Your message goes straight to my inbox.
+    </p>
+    <div class="mt-12">
+      <ContactForm />
+    </div>
+  </article>
+</BaseLayout>
