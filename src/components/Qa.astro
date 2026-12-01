@@ -1,0 +1,20 @@
+---
+interface Props {
+  kind: 'q' | 'a';
+}
+
+const { kind } = Astro.props;
+const isQuestion = kind === 'q';
+---
+
+<div class="flex items-start gap-4">
+  <span
+    aria-hidden="true"
+    class={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border font-serif text-sm font-semibold ${isQuestion ? 'border-q text-q' : 'border-a text-a'}`}
+  >
+    {isQuestion ? 'Q' : 'A'}
+  </span>
+  <div class={`min-w-0 flex-1 rounded-r-md border-l-[3px] bg-pre px-5 py-4 font-serif leading-relaxed [&>p]:m-0 [&>p+p]:mt-3 ${isQuestion ? 'border-q' : 'border-a'}`}>
+    <slot />
+  </div>
+</div>

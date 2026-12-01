@@ -1,0 +1,14 @@
+---
+interface Props {
+  label?: string;
+}
+
+const { label } = Astro.props;
+---
+
+<div class="space-y-2">
+  {label && <p class="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-ink-soft">{label}</p>}
+  <div class="rounded-r-md border-l-[3px] border-accent bg-pre px-5 py-4 font-serif leading-relaxed [&>p]:m-0 [&>p+p]:mt-3">
+    <slot />
+  </div>
+</div>

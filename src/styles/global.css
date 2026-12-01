@@ -50,6 +50,8 @@
   --color-card: #ffffff;
   --color-card-edge: #e7e4dd;
   --color-pre: #ebe6d9;
+  --color-q: #9a6a3a;
+  --color-a: #2f7a5a;
 }
 
 :root[data-theme="dark"] {
@@ -61,6 +63,8 @@
   --color-card: #22201b;
   --color-card-edge: #3a372f;
   --color-pre: #27241f;
+  --color-q: #d8a875;
+  --color-a: #7fc79c;
   color-scheme: dark;
 }
 
