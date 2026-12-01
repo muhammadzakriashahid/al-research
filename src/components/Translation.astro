@@ -12,6 +12,6 @@ const { narrator, isnad } = Astro.props;
   <div class="border-l-2 border-rule pl-4">
     <p class="meta">{narrator}</p>
     {isnad && <p class="meta mt-1 leading-relaxed">{isnad}</p>}
-    <p class="mt-1 inline-block bg-[#d9efe1] px-1.5 py-0.5 font-serif font-semibold text-[#1f5c3f]"><slot /></p>
+    <p class="mt-1"><slot /></p>
   </div>
 </div>

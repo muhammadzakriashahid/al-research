@@ -109,6 +109,21 @@
   }
 }
 
+/* Key phrases in evidence quotes: a flat green band behind the text. */
+mark {
+  background-color: #d9efe1;
+  color: #1f5c3f;
+  padding: 0 0.2em;
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+:root[data-theme="dark"] mark {
+  background-color: #24513a;
+  color: #d4f0de;
+}
+
 /* Reading view: serif body, mono code, accent links, no decorative chrome. */
 .prose {
   --tw-prose-body: var(--color-ink);
