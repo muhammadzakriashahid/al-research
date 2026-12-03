@@ -1,16 +1,14 @@
-<div align="center">
+# al-research
 
-<img src="docs/assets/al-research-banner.svg" width="720" alt="al-research">
+A minimalist research journal for Islamic questions, where every claim sits next to the evidence that supports it. Sources first, conclusions after.
 
-**Sources first. Conclusions after.**
-
-A minimalist research journal for Islamic questions, where every claim sits next to the evidence that supports it.
+<p align="center">
+  <img src="docs/assets/al-research-banner.svg" width="720" alt="al-research banner">
+</p>
 
 **[Read the journal](https://al-research.pages.dev)** · **[Design guide](https://al-research.pages.dev/design)**
 
-<sub>Astro · Tailwind CSS · Content Collections · Cloudflare Pages</sub>
-
-</div>
+Astro · Tailwind CSS · Content Collections · Cloudflare Pages
 
 ---
 
