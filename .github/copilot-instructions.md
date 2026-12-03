@@ -4,6 +4,7 @@
 - Commit each small milestone with Conventional Commits and don't use the Copilot co-author trailer.
 - Push only when the user says "push". This applies to this repository only.
 - Run `npm run build` before committing.
+- After making changes, ask the user whether to commit, and then whether to push, using the ask_user tool. Do not wait for the user to prompt either step.
 
 ## Hadith and book citations
 - When a book has several hadiths in one post, label each hadith number in its translation and link it to sunnah.com. Do not use footer link lines.
