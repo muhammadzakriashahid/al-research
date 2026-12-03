@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const year = new Date().getFullYear();
+const repo = 'https://github.com/muhammadzakriashahid/al-research';
+---
+
+<BaseLayout title="Licence" description="Licences for the research posts and the site code.">
+  <article class="pt-8 pb-24">
+    <p class="meta">Licence</p>
+    <h1 class="mt-4 max-w-[22ch] text-4xl leading-[1.15] md:text-5xl">Reuse and attribution</h1>
+    <p class="mt-6 max-w-[60ch] text-lg text-ink-soft">
+      The posts and the site code are licensed separately. Quoted texts keep the terms of their original sources.
+    </p>
+
+    <section id="posts" class="mt-16 max-w-[66ch] border-t border-rule pt-10">
+      <h2 class="text-2xl">Posts</h2>
+      <p class="mt-4">
+        The research posts and written content are licensed under the
+        <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode" target="_blank" rel="noopener noreferrer">Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International licence (CC BY-NC-ND 4.0)</a>.
+      </p>
+      <p class="mt-4">Copyright © {year} Muhammad Zakria Shahid. You may share the content in any medium or format, provided you:</p>
+      <ul class="mt-4 list-disc space-y-2 pl-6">
+        <li><strong>Give credit</strong> to Muhammad Zakria Shahid and link to the original post.</li>
+        <li><strong>Do not use it commercially.</strong></li>
+        <li><strong>Do not change, remix, translate, or build on it.</strong> Share it unchanged.</li>
+      </ul>
+      <p class="mt-4">
+        Full text: <a href={`${repo}/blob/main/LICENSE-CONTENT.md`} target="_blank" rel="noopener noreferrer">LICENSE-CONTENT.md</a>.
+      </p>
+    </section>
+
+    <section id="code" class="mt-16 max-w-[66ch] border-t border-rule pt-10">
+      <h2 class="text-2xl">Code</h2>
+      <p class="mt-4">
+        The code, layouts, and styles in this repository are licensed under the MIT licence.
+        Copyright (c) {year} Muhammad Zakria Shahid.
+      </p>
+      <p class="mt-4">
+        Full text: <a href={`${repo}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer">LICENSE</a>.
+      </p>
+    </section>
+  </article>
+</BaseLayout>
