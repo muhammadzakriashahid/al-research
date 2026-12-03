@@ -1,14 +1,16 @@
+<div align="center">
+
 # al-research
 
 A minimalist research journal for Islamic questions, where every claim sits next to the evidence that supports it. Sources first, conclusions after.
 
-<p align="center">
-  <img src="docs/assets/al-research-banner.svg" width="720" alt="al-research banner">
-</p>
+<img src="docs/assets/al-research-banner.svg" width="720" alt="al-research banner">
 
 **[Read the journal](https://al-research.pages.dev)** · **[Design guide](https://al-research.pages.dev/design)**
 
 Astro · Tailwind CSS · Content Collections · Cloudflare Pages
+
+</div>
 
 ---
 
