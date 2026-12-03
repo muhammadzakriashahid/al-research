@@ -1,6 +1,6 @@
 <div align="center">
 
-# al-research
+<img src="docs/assets/al-research-banner.svg" width="720" alt="al-research">
 
 **Sources first. Conclusions after.**
 
@@ -19,6 +19,10 @@ A minimalist research journal for Islamic questions, where every claim sits next
 Most online answers arrive as a verdict. This site works the other way round. Each post lays out the texts, the book and hadith references, the scholarly positions, and the reasoning, then states what follows.
 
 > Read the evidence first. Form the view second.
+
+<p align="center">
+  <img src="docs/assets/al-research-flow.svg" width="640" alt="Question, then evidence, then verdict">
+</p>
 
 ## What is inside
 

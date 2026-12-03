@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="260" viewBox="0 0 1000 260" role="img" aria-label="Each post moves from claim to evidence to verdict">
+  <rect width="1000" height="260" fill="#f5f2ea"/>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57534b"/>
+    </marker>
+  </defs>
+  <g font-family="Source Serif 4, Georgia, serif">
+    <rect x="40" y="70" width="240" height="120" fill="#ffffff" stroke="#e7e4dd" stroke-width="2"/>
+    <text x="160" y="118" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#9a6a3a" text-anchor="middle">01</text>
+    <text x="160" y="152" font-size="26" fill="#1d1c1a" text-anchor="middle">Question</text>
+
+    <rect x="380" y="70" width="240" height="120" fill="#ffffff" stroke="#e7e4dd" stroke-width="2"/>
+    <text x="500" y="118" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#2f7a5a" text-anchor="middle">02</text>
+    <text x="500" y="152" font-size="26" fill="#1d1c1a" text-anchor="middle">Evidence</text>
+
+    <rect x="720" y="70" width="240" height="120" fill="#ffffff" stroke="#7a2e1f" stroke-width="2"/>
+    <text x="840" y="118" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#7a2e1f" text-anchor="middle">03</text>
+    <text x="840" y="152" font-size="26" fill="#1d1c1a" text-anchor="middle">Verdict</text>
+  </g>
+  <line x1="284" y1="130" x2="372" y2="130" stroke="#57534b" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="624" y1="130" x2="712" y2="130" stroke="#57534b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="500" y="230" font-family="Source Serif 4, Georgia, serif" font-size="18" font-style="italic" fill="#57534b" text-anchor="middle">Every claim sits next to the texts that support it.</text>
+</svg>
