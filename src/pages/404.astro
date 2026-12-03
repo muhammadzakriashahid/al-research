@@ -19,15 +19,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <a
         href="/"
         aria-label="Go to the home page"
-        class="group absolute right-6 bottom-6 flex items-center gap-3 no-underline"
+        class="group absolute right-6 bottom-6 grid h-12 w-12 place-items-center rounded-full bg-accent text-paper no-underline transition-transform hover:scale-105"
       >
-        <span class="h-px w-24 border-t-2 border-dashed border-ink-soft/70 transition-colors group-hover:border-accent" aria-hidden="true"></span>
-        <span class="grid h-12 w-12 place-items-center rounded-full bg-accent text-paper transition-transform group-hover:scale-105">
-          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14" />
-            <path d="m12 5 7 7-7 7" />
-          </svg>
-        </span>
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
+        </svg>
       </a>
     </div>
 
@@ -58,10 +55,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         href="/"
         class="inline-flex items-center gap-2 rounded-md bg-ink px-5 py-2.5 text-paper no-underline hover:bg-accent"
       >
-        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 10.5 12 3l9 7.5" />
-          <path d="M5 9.5V21h14V9.5" />
-        </svg>
         Go to the home page
       </a>
     </div>
