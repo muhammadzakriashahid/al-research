@@ -10,7 +10,7 @@ interface Props {
 const { badge, title, href, meta, author } = Astro.props;
 ---
 
-<article class="not-prose my-12 overflow-hidden rounded-xl border border-card-edge bg-card shadow-[0_2px_8px_rgba(0,0,0,0.06)]">
+<article data-evidence={badge} class="not-prose my-12 scroll-mt-24 overflow-hidden rounded-xl border border-card-edge bg-card shadow-[0_2px_8px_rgba(0,0,0,0.06)]">
   <header class="flex items-start justify-between gap-4 border-b border-rule px-6 py-5 md:px-8">
     <div class="min-w-0">
       <h3 class="font-serif text-xl font-bold leading-snug md:text-2xl">{title}</h3>

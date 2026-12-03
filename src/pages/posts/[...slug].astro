@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import HadithNav from '../../components/HadithNav.astro';
 import { ArrowLeft } from '@lucide/astro';
 import { formatDate, isoDate } from '../../lib/format';
 import { slugify } from '../../lib/topics';
@@ -43,8 +44,11 @@ const { Content } = await render(post);
       </p>
     </header>
 
-    <div class="prose mt-12 max-w-[68ch]">
-      <Content />
+    <div class="mt-12 lg:grid lg:grid-cols-[13rem_minmax(0,68ch)] lg:gap-16">
+      <HadithNav />
+      <div class="prose max-w-[68ch]">
+        <Content />
+      </div>
     </div>
 
     <nav class="mt-20 grid max-w-[68ch] gap-6 border-t border-rule pt-8 sm:grid-cols-2" aria-label="Entries">
