@@ -1,5 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ArabicText from '../components/ArabicText.astro';
+import Translation from '../components/Translation.astro';
+import ShariBlock from '../components/ShariBlock.astro';
+import Qa from '../components/Qa.astro';
+import EvidenceCard from '../components/EvidenceCard.astro';
 
 const colors = [
   { name: 'Paper', token: 'paper', use: 'Page background', light: '#f5f2ea', dark: '#171613' },
@@ -7,9 +12,12 @@ const colors = [
   { name: 'Ink soft', token: 'ink-soft', use: 'Secondary text, metadata', light: '#57534b', dark: '#a39d90' },
   { name: 'Rule', token: 'rule', use: 'Dividers and borders', light: '#d6cfbf', dark: '#3a372f' },
   { name: 'Accent', token: 'accent', use: 'Links, hover, required markers', light: '#7a2e1f', dark: '#e8907a' },
+  { name: 'Highlight', token: 'highlight', use: 'Key phrases in evidence quotes (mark), with Highlight ink for text', light: '#d9efe1', dark: '#24513a' },
   { name: 'Card', token: 'card', use: 'Post card surface', light: '#ffffff', dark: '#22201b' },
   { name: 'Card edge', token: 'card-edge', use: 'Card border and stacked layer', light: '#e7e4dd', dark: '#3a372f' },
-  { name: 'Code', token: 'pre', use: 'Code block background', light: '#ebe6d9', dark: '#27241f' },
+  { name: 'Code', token: 'pre', use: 'Code block background, Arabic and quote blocks', light: '#ebe6d9', dark: '#27241f' },
+  { name: 'Question', token: 'q', use: 'Fatwa question marker and bar', light: '#9a6a3a', dark: '#d8a875' },
+  { name: 'Answer', token: 'a', use: 'Fatwa answer marker and bar', light: '#2f7a5a', dark: '#7fc79c' },
 ];
 
 const sections = [
@@ -62,8 +70,8 @@ const sections = [
       <p class="meta">02</p>
       <h2 class="mt-2 text-3xl">Typography</h2>
       <p class="mt-4 max-w-[60ch] text-ink-soft">
-        Two families only. Source Serif 4 carries the reading text, and IBM Plex Mono handles metadata,
-        dates, tags, and code.
+        Four families. Source Serif 4 carries the reading text, IBM Plex Mono handles metadata, dates,
+        tags, and code, and two Arabic faces set the Arabic script.
       </p>
 
       <div class="mt-10 grid gap-10 md:grid-cols-2">
@@ -92,6 +100,21 @@ const sections = [
           <p class="meta mt-1">code · 0.875em</p>
           <p class="meta mt-6 text-accent">Required marker and hover</p>
           <p class="meta mt-1">accent colour on hover</p>
+        </div>
+      </div>
+
+      <div class="mt-16 grid gap-10 border-t border-rule pt-16 md:grid-cols-2">
+        <div>
+          <p class="meta">Scheherazade New · Arabic text</p>
+          <p class="mt-2 text-ink-soft">Arabic in ḥadīth and commentary, set through the ArabicText block.</p>
+          <p class="mt-6 font-arabic text-2xl leading-loose" dir="rtl" lang="ar">لَا وِتْرَانِ فِي لَيْلَةٍ</p>
+          <p class="meta mt-1">font-arabic · text-2xl · loose leading · RTL</p>
+        </div>
+        <div>
+          <p class="meta">KFGQPC Uthmanic HAFS · Qurʾān</p>
+          <p class="mt-2 text-ink-soft">Reserved for Qurʾānic verses. Until its font file is added, it falls back to Scheherazade New.</p>
+          <p class="mt-6 font-quran text-3xl leading-loose" dir="rtl" lang="ar">قُلْ هُوَ اللَّهُ أَحَدٌ</p>
+          <p class="meta mt-1">font-quran · text-3xl · loose leading · RTL</p>
         </div>
       </div>
     </section>
@@ -174,6 +197,44 @@ const sections = [
               <p class="meta mt-auto pt-2">#tag #tag</p>
             </div>
           </div>
+        </div>
+      </div>
+
+      <div class="mt-16 flex flex-col gap-12 border-t border-rule pt-16">
+        <div class="flex flex-col gap-4">
+          <p class="meta">Evidence card · header, meta line linked, body</p>
+          <EvidenceCard badge="ḤADĪTH" title="Card title" href="#components" meta="Book · Volume · Ḥadīth number" author="Author name">
+            <ArabicText>لَا وِتْرَانِ فِي لَيْلَةٍ</ArabicText>
+            <Translation narrator="Narrator line">Translated text with a <mark>key phrase</mark> highlighted.</Translation>
+          </EvidenceCard>
+        </div>
+
+        <div class="grid gap-12 md:grid-cols-2">
+          <div class="flex flex-col gap-4">
+            <p class="meta">Arabic block · right-to-left, rule on the right</p>
+            <ArabicText>وَحَدَّثَنَا مُحَمَّدُ بْنُ الْمُثَنَّى</ArabicText>
+          </div>
+
+          <div class="flex flex-col gap-4">
+            <p class="meta">Translation · narrator line, rule on the left</p>
+            <Translation narrator="Narrator line">Translated text in serif.</Translation>
+          </div>
+
+          <div class="flex flex-col gap-4">
+            <p class="meta">Highlight · mark, for key phrases only</p>
+            <p>Ordinary text with a <mark>key phrase</mark> inside it.</p>
+          </div>
+
+          <div class="flex flex-col gap-4">
+            <p class="meta">Madhhab quote · accent bar with optional label</p>
+            <ShariBlock label="Madhhab position">Quoted position text, indented by the bar.</ShariBlock>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-4">
+          <p class="meta">Question and answer · circle marker and coloured bar</p>
+          <Qa kind="q">Question text sits in the Question colour.</Qa>
+          <Qa kind="a">Answer text sits in the Answer colour.</Qa>
         </div>
       </div>
     </section>
