@@ -1,43 +1,85 @@
-# Astro Starter Kit: Minimal
+<div align="center">
 
-```sh
-npm create astro@latest -- --template minimal
+# al-research
+
+**Sources first. Conclusions after.**
+
+A minimalist research journal for Islamic questions, where every claim sits next to the evidence that supports it.
+
+<sub>Astro · Tailwind CSS · Content Collections · Cloudflare Pages</sub>
+
+**[Read the journal](https://al-research.pages.dev)** · **[Design guide](https://al-research.pages.dev/design)**
+
+</div>
+
+---
+
+## Why this exists
+
+Most online answers arrive as a verdict. This site works the other way round. Each post lays out the texts, the book and hadith references, the scholarly positions, and the reasoning, then states what follows.
+
+> Read the evidence first. Form the view second.
+
+## What is inside
+
+- **Research posts** written in Markdown and MDX, with a typeset reading view.
+- **Evidence cards** that group hadiths by book, with numbers linked to [sunnah.com](https://sunnah.com).
+- **Arabic and English side by side**, with right-to-left text handled properly.
+- **Search** across titles, abstracts, and tags.
+- **Light and dark themes**, switched from the header.
+- **A subscribe form** in the footer. Submissions go straight to the inbox of the Web3Forms key owner. There is no database and no backend.
+- **Home screen icons** for iOS and Android, with a web app manifest.
+
+## Run it locally
+
+```bash
+git clone https://github.com/muhammadzakriashahid/al-research.git
+cd al-research
+npm install
+echo "PUBLIC_WEB3FORMS_KEY=your-key-here" > .env
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Open http://localhost:4321.
 
-## 🚀 Project Structure
+## Write a post
 
-Inside of your Astro project, you'll see the following folders and files:
+Add a file to `src/content/posts/`. Frontmatter fields are validated by the collection schema in `src/content/config.ts`:
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```mdx
+---
+title: "Your title"
+pubDate: 2026-01-01
+abstract: "One or two sentences on the question and the answer."
+tags: ["fiqh", "prayer"]
+draft: false
+---
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Set `draft: true` to keep a post out of the build.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Commands
 
-Any static assets, like images, can be placed in the `public/` directory.
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the dev server at `localhost:4321` |
+| `npm run build` | Build the static site into `dist/` |
+| `npm run preview` | Serve the built site locally |
 
-## 🧞 Commands
+## Deploy
 
-All commands are run from the root of the project, from a terminal:
+Deployed on Cloudflare Pages from GitHub. Every push to `main` triggers a build.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+| Setting | Value |
+|---|---|
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Environment variable | `PUBLIC_WEB3FORMS_KEY` |
 
-## 👀 Want to learn more?
+## Contributing
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Issues and suggestions are welcome. For changes to design, keep `src/pages/design.astro` in sync with any component, colour token, font, or typography rule.
+
+## Licence
+
+All rights reserved. Please ask before reusing the research or the design.
