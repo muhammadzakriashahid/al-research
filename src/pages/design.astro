@@ -5,6 +5,7 @@ import Translation from '../components/Translation.astro';
 import ShariBlock from '../components/ShariBlock.astro';
 import Qa from '../components/Qa.astro';
 import EvidenceCard from '../components/EvidenceCard.astro';
+import BookChecklist from '../components/BookChecklist.astro';
 
 const colors = [
   { name: 'Paper', token: 'paper', use: 'Page background', light: '#f5f2ea', dark: '#171613' },
@@ -217,6 +218,8 @@ const sections = [
             <ArabicText>لَا وِتْرَانِ فِي لَيْلَةٍ</ArabicText>
             <Translation narrator="Narrator line">Translated text with a <mark>key phrase</mark> highlighted.</Translation>
           </EvidenceCard>
+          <p class="meta">Book checklist · two columns from the sm breakpoint, ticked accent squares. Header has a collapse toggle that shows the total book count while collapsed</p>
+          <BookChecklist books={['Sample Book One', 'Sample Book Two', 'Sample Book Three']} />
         </div>
 
         <div class="grid gap-12 md:grid-cols-2">
