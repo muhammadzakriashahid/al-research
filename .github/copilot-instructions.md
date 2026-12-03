@@ -13,6 +13,11 @@
 ## Links
 - Links inside evidence cards, including footnotes, use the muted underlined style from `src/styles/global.css` (`article.not-prose a`), not the prose accent colour.
 
+## Home screen icons
+- iOS needs a 180x180 PNG `apple-touch-icon` (`public/apple-touch-icon.png`). SVG favicons are ignored.
+- Android needs a web app manifest with 192x192 and 512x512 PNG icons (`public/site.webmanifest`, `public/icon-192.png`, `public/icon-512.png`).
+- Both are linked from `src/layouts/BaseLayout.astro`.
+
 ## Design
 - Use the Impeccable design skill for UI work.
 - `src/pages/design.astro` is the design guide. Update it in the same commit whenever you add, change, or remove a component, colour token, font, or typography rule.
