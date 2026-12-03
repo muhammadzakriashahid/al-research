@@ -4,33 +4,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout title="Page not found" description="This page could not be found.">
   <article class="pt-8 pb-24">
-    <div class="relative grid items-center overflow-hidden rounded-md border border-rule bg-card text-ink md:grid-cols-[1fr_1.1fr]">
-      <div class="px-8 pt-12 pb-16 md:px-12">
-        <p class="font-serif text-[7rem] leading-none md:text-[9rem]" aria-hidden="true">404</p>
-        <p class="mt-6 font-mono text-sm tracking-[0.3em] text-ink-soft uppercase">Page not found</p>
-      </div>
-      <img
-        src="/images/404-cat.svg"
-        width="200"
-        height="205"
-        alt="A ginger cat peeking up, looking curious"
-        class="mx-auto block h-auto w-full max-w-[16rem] py-8 md:mx-0 md:mr-16 md:justify-self-end"
-      />
-      <a
-        href="/"
-        aria-label="Go to the home page"
-        class="group absolute right-6 bottom-6 grid h-12 w-12 place-items-center rounded-full bg-accent text-paper no-underline transition-transform hover:scale-105"
-      >
-        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M5 12h14" />
-          <path d="m12 5 7 7-7 7" />
-        </svg>
-      </a>
+    <div class="rounded-md border border-rule bg-card px-8 pt-12 pb-16 text-ink md:px-12">
+      <p class="font-serif text-[7rem] leading-none md:text-[9rem]" aria-hidden="true">404</p>
+      <p class="mt-6 font-mono text-sm tracking-[0.3em] text-ink-soft uppercase">Page not found</p>
     </div>
-
-    <p class="mt-2 text-right text-sm text-ink-soft">
-      Illustration by <a href="https://www.freepik.com" class="text-ink-soft underline underline-offset-4 hover:text-accent">Freepik</a>
-    </p>
 
     <p class="meta mt-10">Error 404</p>
     <h1 class="mt-4 max-w-[22ch] text-4xl leading-[1.15] md:text-5xl">We could not find that page</h1>
@@ -42,18 +19,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <button
         type="button"
         id="go-back"
-        class="group inline-flex cursor-pointer items-center gap-2 rounded-md border border-rule bg-card px-5 py-2.5 text-ink hover:border-accent hover:text-accent"
+        class="cursor-pointer rounded-md border border-rule bg-card px-5 py-2.5 text-ink hover:border-accent hover:text-accent"
         style="font: inherit"
       >
-        <svg viewBox="0 0 24 24" class="h-4 w-4 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M19 12H5" />
-          <path d="m12 19-7-7 7-7" />
-        </svg>
         Go back
       </button>
       <a
         href="/"
-        class="inline-flex items-center gap-2 rounded-md bg-ink px-5 py-2.5 text-paper no-underline hover:bg-accent"
+        class="rounded-md bg-ink px-5 py-2.5 text-paper no-underline hover:bg-accent"
       >
         Go to the home page
       </a>
