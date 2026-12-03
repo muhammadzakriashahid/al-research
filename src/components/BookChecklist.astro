@@ -8,10 +8,10 @@ const { books } = Astro.props;
 
 <section class="not-prose my-12 rounded-xl border border-card-edge bg-card px-6 py-6 shadow-[0_2px_8px_rgba(0,0,0,0.06)] md:px-8">
   <div class="mb-4 flex items-center justify-between gap-4">
-    <h2 class="meta text-[0.7rem] font-semibold tracking-[0.2em]">Books in this post</h2>
+    <h2 class="meta min-w-0 flex-1 text-[0.7rem] font-semibold tracking-[0.2em]">Books in this post</h2>
     <button
       type="button"
-      class="flex h-9 items-center gap-1.5 rounded-md border border-rule px-2.5 text-ink-soft transition-colors hover:border-ink-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      class="flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-rule px-2.5 text-ink-soft transition-colors hover:border-ink-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       aria-expanded="true"
       aria-controls="book-checklist-list"
       data-book-toggle
