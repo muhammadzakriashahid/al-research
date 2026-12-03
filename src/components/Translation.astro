@@ -4,9 +4,13 @@ interface Props {
   isnad?: string;
   num?: string;
   numHref?: string;
+  grade?: 'sahih' | 'hasan';
 }
 
-const { narrator, isnad, num, numHref } = Astro.props;
+const { narrator, isnad, num, numHref, grade } = Astro.props;
+
+const gradeLabels = { sahih: 'ṢAḤĪḤ', hasan: 'ḤASAN' };
+const gradeTones = { sahih: 'bg-a/10 text-a', hasan: 'bg-q/10 text-q' };
 ---
 
 <div class="space-y-2" data-hadith>
@@ -20,4 +24,9 @@ const { narrator, isnad, num, numHref } = Astro.props;
     {isnad && <p class="meta mt-1 leading-relaxed">{isnad}</p>}
     <p class="mt-1"><slot /></p>
   </div>
+  {grade && (
+    <div class="flex justify-end">
+      <span class={`meta inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.68rem] font-semibold tracking-[0.16em] ${gradeTones[grade]}`}><span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>{gradeLabels[grade]}</span>
+    </div>
+  )}
 </div>

@@ -213,8 +213,8 @@ const sections = [
 
       <div class="mt-16 flex flex-col gap-12 border-t border-rule pt-16">
         <div class="flex flex-col gap-4">
-          <p class="meta">Evidence card · header with optional grade chip beside the badge, meta line linked, collapse toggle, body. Collapsed shows the hadith count (count of Translation blocks)</p>
-          <EvidenceCard badge="ḤADĪTH" grade="ṢAḤĪḤ" title="Card title" href="#components" meta="Book · Volume · Ḥadīth number" author="Author name">
+          <p class="meta">Evidence card · header, meta line linked, collapse toggle, body. Hadiths in a card are separated by a rule. Collapsed shows the hadith count (count of Translation blocks)</p>
+          <EvidenceCard badge="ḤADĪTH" title="Card title" href="#components" meta="Book · Volume · Ḥadīth number" author="Author name">
             <ArabicText>لَا وِتْرَانِ فِي لَيْلَةٍ</ArabicText>
             <Translation narrator="Narrator line">Translated text with a <mark>key phrase</mark> highlighted.</Translation>
           </EvidenceCard>
@@ -229,8 +229,8 @@ const sections = [
           </div>
 
           <div class="flex flex-col gap-4">
-            <p class="meta">Translation · narrator line, rule on the left</p>
-            <Translation narrator="Narrator line">Translated text in serif.</Translation>
+            <p class="meta">Translation · narrator line, rule on the left. Optional grade pill, right-aligned under the text: a status dot and label on a 10% tint. Ṣaḥīḥ uses the green token, Ḥasan the ochre token</p>
+            <Translation narrator="Narrator line" grade="sahih">Translated text in serif.</Translation>
           </div>
 
           <div class="flex flex-col gap-4">
