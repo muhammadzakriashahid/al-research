@@ -85,6 +85,41 @@ const listClass = 'border-l border-rule pl-4';
       });
     });
 
+    // Each section with parts gets a chevron that collapses its nested list.
+    let group = 0;
+    document.querySelectorAll<HTMLLIElement>('[data-toc-list] > li').forEach((item) => {
+      const link = item.querySelector<HTMLAnchorElement>(':scope > a');
+      const children = item.querySelector<HTMLOListElement>(':scope > ol');
+      if (!link || !children) return;
+
+      group += 1;
+      children.id = `toc-parts-${group}`;
+
+      const row = document.createElement('div');
+      row.className = 'flex items-start gap-1';
+      link.classList.add('min-w-0', 'flex-1');
+
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-controls', children.id);
+      toggle.setAttribute('aria-label', 'Show or hide parts');
+      toggle.className =
+        '-my-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-ink-soft hover:text-accent focus-visible:outline-2 focus-visible:outline-accent';
+      toggle.innerHTML =
+        '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition-transform duration-200 motion-reduce:transition-none"><path d="m6 9 6 6 6-6"/></svg>';
+
+      link.replaceWith(row);
+      row.append(link, toggle);
+
+      toggle.addEventListener('click', () => {
+        const open = toggle.getAttribute('aria-expanded') !== 'true';
+        toggle.setAttribute('aria-expanded', String(open));
+        children.hidden = !open;
+        toggle.firstElementChild?.classList.toggle('-rotate-90', !open);
+      });
+    });
+
     const links = document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]');
     // Hashes stay percent-encoded for non-ASCII headings (e.g. aḥādīth), while element ids are decoded.
     const idOf = (link: HTMLAnchorElement) => decodeURIComponent(link.hash.slice(1));
