@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout title="Page not found" description="This page could not be found.">
   <article class="pt-8 pb-24">
-    <svg viewBox="0 0 960 320" class="w-full h-auto" role="img" aria-label="An index card with the entry number 404 and a bookmark that has no matching page">
+    <svg viewBox="0 0 960 320" class="w-full h-auto" role="img" aria-label="An index card with the entry number 404, a bookmark, and a cat sitting beside it">
       <rect x="1" y="1" width="958" height="318" rx="6" class="fill-card stroke-rule" stroke-width="2" />
       <line x1="72" y1="88" x2="888" y2="88" class="stroke-rule" stroke-width="1.5" />
       <line x1="72" y1="232" x2="888" y2="232" class="stroke-rule" stroke-width="1.5" />
@@ -12,7 +12,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <text x="72" y="66" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="16" letter-spacing="3" class="fill-ink-soft">ENTRY NO. 404</text>
       <text x="72" y="204" font-family="Source Serif 4, Georgia, serif" font-size="150" font-weight="600" letter-spacing="-5" class="fill-ink">404</text>
       <text x="72" y="258" font-family="Source Serif 4, Georgia, serif" font-size="22" font-style="italic" class="fill-ink-soft">Not found in this index</text>
-      <path d="M760 28 H800 V146 L780 130 L760 146 Z" class="fill-accent" />
+      <path d="M836 28 H872 V146 L854 130 L836 146 Z" class="fill-accent" />
+      <g transform="translate(700 100)" aria-hidden="true">
+        <path d="M74 128 C100 130 110 112 102 98" class="stroke-ink" stroke-width="6" fill="none" stroke-linecap="round" />
+        <path d="M34 132 C26 108 36 82 60 78 C84 82 94 108 86 132 Z" class="fill-ink" />
+        <circle cx="60" cy="50" r="26" class="fill-ink" />
+        <path d="M36 40 L38 10 L58 28 Z" class="fill-ink" stroke-linejoin="round" />
+        <path d="M84 40 L82 10 L62 28 Z" class="fill-ink" stroke-linejoin="round" />
+        <circle cx="50" cy="52" r="3.2" class="fill-paper" />
+        <circle cx="70" cy="52" r="3.2" class="fill-paper" />
+        <path d="M57 61 L63 61 L60 65 Z" class="fill-accent" />
+        <path d="M38 62 L50 64 M82 62 L70 64" class="stroke-paper" stroke-width="1.5" stroke-linecap="round" />
+        <ellipse cx="50" cy="130" rx="8" ry="4" class="fill-ink" />
+        <ellipse cx="70" cy="130" rx="8" ry="4" class="fill-ink" />
+      </g>
     </svg>
 
     <p class="meta mt-12">Error 404</p>
