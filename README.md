@@ -101,4 +101,5 @@ Issues and suggestions are welcome.
 
 ## Licence
 
-All rights reserved. Please ask before reusing the research or the design.
+- **Code, layouts, and styles:** [MIT](./LICENSE).
+- **Research posts and written content:** [CC BY-NC-ND 4.0](./LICENSE-CONTENT.md). Credit the author, do not use commercially, and do not alter or translate.
