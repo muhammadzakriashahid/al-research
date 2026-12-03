@@ -4,28 +4,34 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout title="Page not found" description="This page could not be found.">
   <article class="pt-8 pb-24">
-    <svg viewBox="0 0 960 300" class="w-full h-auto" role="img" aria-label="Illustration: a page number 404 beside a broken path that returns to the home page">
-      <rect x="1" y="1" width="958" height="298" rx="6" class="fill-card stroke-rule" stroke-width="2" />
-      <text x="72" y="190" font-family="Source Serif 4, Georgia, serif" font-size="176" font-weight="600" letter-spacing="-6" class="fill-ink">404</text>
-      <line x1="620" y1="150" x2="760" y2="150" class="stroke-rule" stroke-width="2" stroke-dasharray="8 8" />
-      <circle cx="790" cy="150" r="22" class="fill-accent" />
-      <path d="M778 150 h24 M794 140 l10 10 l-10 10" class="stroke-paper" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-      <text x="72" y="256" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="16" letter-spacing="3" class="fill-ink-soft">PAGE NOT FOUND</text>
+    <svg viewBox="0 0 960 320" class="w-full h-auto" role="img" aria-label="An index card with the entry number 404 and a bookmark that has no matching page">
+      <rect x="1" y="1" width="958" height="318" rx="6" class="fill-card stroke-rule" stroke-width="2" />
+      <line x1="72" y1="88" x2="888" y2="88" class="stroke-rule" stroke-width="1.5" />
+      <line x1="72" y1="232" x2="888" y2="232" class="stroke-rule" stroke-width="1.5" />
+      <line x1="72" y1="270" x2="560" y2="270" class="stroke-rule" stroke-width="1.5" />
+      <text x="72" y="66" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="16" letter-spacing="3" class="fill-ink-soft">ENTRY NO. 404</text>
+      <text x="72" y="204" font-family="Source Serif 4, Georgia, serif" font-size="150" font-weight="600" letter-spacing="-5" class="fill-ink">404</text>
+      <text x="72" y="258" font-family="Source Serif 4, Georgia, serif" font-size="22" font-style="italic" class="fill-ink-soft">Not found in this index</text>
+      <path d="M760 28 H800 V146 L780 130 L760 146 Z" class="fill-accent" />
     </svg>
 
     <p class="meta mt-12">Error 404</p>
-    <h1 class="mt-4 max-w-[22ch] text-4xl leading-[1.15] md:text-5xl">We could not find that page</h1>
+    <h1 class="mt-4 max-w-[22ch] text-4xl leading-[1.15] md:text-5xl">This page is not in our index</h1>
     <p class="mt-6 max-w-[60ch] text-lg text-ink-soft">
-      The link may be outdated, or the address may have a typo. Try going back, or start again from the home page.
+      The link may be outdated or mistyped. Go back to where you were, or start again from the home page and browse the research.
     </p>
 
     <div class="mt-10 flex flex-wrap items-center gap-4">
       <button
         type="button"
         id="go-back"
-        class="cursor-pointer rounded-md border border-rule bg-card px-5 py-2.5 text-ink hover:border-accent hover:text-accent"
+        class="group inline-flex cursor-pointer items-center gap-2 rounded-md border border-rule bg-card px-5 py-2.5 text-ink hover:border-accent hover:text-accent"
         style="font: inherit"
       >
+        <svg viewBox="0 0 24 24" class="h-4 w-4 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5" />
+          <path d="m12 19-7-7 7-7" />
+        </svg>
         Go back
       </button>
       <a
