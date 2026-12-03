@@ -5,6 +5,7 @@ import { ArrowLeft } from '@lucide/astro';
 import { formatDate, isoDate } from '../../lib/format';
 import { slugify } from '../../lib/topics';
 import TableOfContents from '../../components/TableOfContents.astro';
+import BackToTop from '../../components/BackToTop.astro';
 
 export async function getStaticPaths() {
   const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
@@ -77,4 +78,6 @@ const { Content } = await render(post);
 
     <TableOfContents variant="desktop" />
   </article>
+
+  <BackToTop />
 </BaseLayout>
