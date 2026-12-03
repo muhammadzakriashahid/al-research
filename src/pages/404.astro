@@ -4,16 +4,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout title="Page not found" description="This page could not be found.">
   <article class="pt-8 pb-24">
-    <div class="relative grid items-center overflow-hidden rounded-md border border-white/10 bg-[#161511] text-[#f1ead9] md:grid-cols-[1fr_1.1fr]">
+    <div class="relative grid items-center overflow-hidden rounded-md border border-rule bg-card text-ink md:grid-cols-[1fr_1.1fr]">
       <div class="px-8 pt-12 pb-16 md:px-12">
         <p class="font-serif text-[7rem] leading-none md:text-[9rem]" aria-hidden="true">404</p>
-        <p class="mt-6 font-mono text-sm tracking-[0.3em] text-[#f1ead9]/70 uppercase">Page not found</p>
+        <p class="mt-6 font-mono text-sm tracking-[0.3em] text-ink-soft uppercase">Page not found</p>
       </div>
       <img
-        src="/images/404-cat.png"
-        width="945"
-        height="768"
-        alt="A cat peeking over a ledge beside a question mark and a paper plane"
+        src="/images/404-cat.svg"
+        width="420"
+        height="240"
+        alt="A ginger cat peeking out beside an open fridge"
         class="block h-auto w-full"
       />
       <a
@@ -28,7 +28,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </a>
     </div>
 
-    <p class="meta mt-12">Error 404</p>
+    <p class="mt-2 text-right text-sm text-ink-soft">
+      Illustration by <a href="https://www.freepik.com" class="text-ink-soft underline underline-offset-4 hover:text-accent">Freepik</a>
+    </p>
+
+    <p class="meta mt-10">Error 404</p>
     <h1 class="mt-4 max-w-[22ch] text-4xl leading-[1.15] md:text-5xl">We could not find that page</h1>
     <p class="mt-6 max-w-[60ch] text-lg text-ink-soft">
       The link may be outdated, or the address may have a typo. Try going back, or start again from the home page.
