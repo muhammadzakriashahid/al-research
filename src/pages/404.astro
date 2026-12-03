@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { ArrowLeft, ArrowUpRight } from '@lucide/astro';
+import { ArrowLeft, ArrowUpRight, Telescope } from '@lucide/astro';
 import { formatDate, isoDate } from '../lib/format';
 import { getPublishedPosts } from '../lib/topics';
 
@@ -10,7 +10,15 @@ const recent = (await getPublishedPosts()).slice(0, 3);
 <BaseLayout title="Page not found" description="This page could not be found.">
   <section class="pt-10 pb-16 md:pt-16">
     <p class="meta">Error 404 · Page not found</p>
-    <p class="mt-6 font-serif text-[7rem] leading-none italic text-accent md:text-[10rem]" aria-hidden="true">404</p>
+    <div class="mt-6 flex items-end gap-6 md:gap-10">
+      <p class="font-serif text-[7rem] leading-none italic text-accent md:text-[10rem]" aria-hidden="true">404</p>
+      <Telescope
+        size={88}
+        strokeWidth={1}
+        aria-hidden="true"
+        class="mb-4 shrink-0 text-ink-soft transition-transform duration-500 ease-out hover:-rotate-6 md:mb-8 md:size-[7rem]"
+      />
+    </div>
     <h1 class="mt-8 max-w-[22ch] text-4xl leading-[1.15] md:text-5xl">This page is not in the archive</h1>
     <p class="mt-6 max-w-[60ch] text-lg text-ink-soft">
       The link may be outdated, or the address may have a typo. Go back, or start again from the latest entries below.
