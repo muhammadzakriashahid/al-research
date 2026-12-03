@@ -4,32 +4,42 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout title="Page not found" description="This page could not be found.">
   <article class="pt-8 pb-24">
-    <svg viewBox="0 0 960 320" class="w-full h-auto" role="img" aria-label="An index card with the entry number 404, a bookmark, and a cat sitting beside it">
+    <svg viewBox="0 0 960 320" class="w-full h-auto" role="img" aria-label="A 404 with a cat peeking up from the bottom edge, a question mark, and a paper plane flying off">
+      <defs>
+        <clipPath id="card-clip">
+          <rect x="1" y="1" width="958" height="318" rx="6" />
+        </clipPath>
+      </defs>
       <rect x="1" y="1" width="958" height="318" rx="6" class="fill-card stroke-rule" stroke-width="2" />
-      <line x1="72" y1="88" x2="888" y2="88" class="stroke-rule" stroke-width="1.5" />
-      <line x1="72" y1="232" x2="888" y2="232" class="stroke-rule" stroke-width="1.5" />
-      <line x1="72" y1="270" x2="560" y2="270" class="stroke-rule" stroke-width="1.5" />
-      <text x="72" y="66" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="16" letter-spacing="3" class="fill-ink-soft">ENTRY NO. 404</text>
-      <text x="72" y="204" font-family="Source Serif 4, Georgia, serif" font-size="150" font-weight="600" letter-spacing="-5" class="fill-ink">404</text>
-      <text x="72" y="258" font-family="Source Serif 4, Georgia, serif" font-size="22" font-style="italic" class="fill-ink-soft">Not found in this index</text>
-      <path d="M836 28 H872 V146 L854 130 L836 146 Z" class="fill-accent" />
-      <g transform="translate(700 100)" aria-hidden="true">
-        <path d="M74 128 C100 130 110 112 102 98" class="stroke-ink" stroke-width="6" fill="none" stroke-linecap="round" />
-        <path d="M34 132 C26 108 36 82 60 78 C84 82 94 108 86 132 Z" class="fill-ink" />
-        <circle cx="60" cy="50" r="26" class="fill-ink" />
-        <path d="M36 40 L38 10 L58 28 Z" class="fill-ink" stroke-linejoin="round" />
-        <path d="M84 40 L82 10 L62 28 Z" class="fill-ink" stroke-linejoin="round" />
-        <circle cx="50" cy="52" r="3.2" class="fill-paper" />
-        <circle cx="70" cy="52" r="3.2" class="fill-paper" />
-        <path d="M57 61 L63 61 L60 65 Z" class="fill-accent" />
-        <path d="M38 62 L50 64 M82 62 L70 64" class="stroke-paper" stroke-width="1.5" stroke-linecap="round" />
-        <ellipse cx="50" cy="130" rx="8" ry="4" class="fill-ink" />
-        <ellipse cx="70" cy="130" rx="8" ry="4" class="fill-ink" />
+
+      <text x="72" y="196" font-family="Source Serif 4, Georgia, serif" font-size="150" font-weight="600" letter-spacing="-5" class="fill-ink">404</text>
+      <text x="72" y="256" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="16" letter-spacing="3" class="fill-ink-soft">PAGE NOT FOUND</text>
+
+      <path d="M560 214 C620 150 700 226 796 128" class="stroke-rule" stroke-width="2" stroke-dasharray="6 8" fill="none" stroke-linecap="round" />
+      <path d="M796 120 L832 104 L814 142 L806 128 Z" class="stroke-ink" stroke-width="2" fill="none" stroke-linejoin="round" />
+      <text x="612" y="136" font-family="Source Serif 4, Georgia, serif" font-size="54" class="fill-ink-soft">?</text>
+      <path d="M598 240 L616 230 M594 262 L616 262" class="stroke-ink-soft" stroke-width="2.5" stroke-linecap="round" />
+
+      <g clip-path="url(#card-clip)">
+        <path d="M640 262 L646 210 L674 238 Z" class="fill-ink" stroke-linejoin="round" />
+        <path d="M760 262 L754 210 L726 238 Z" class="fill-ink" stroke-linejoin="round" />
+        <ellipse cx="700" cy="278" rx="62" ry="50" class="fill-ink" />
+        <circle cx="680" cy="276" r="11" class="fill-paper" />
+        <circle cx="720" cy="276" r="11" class="fill-paper" />
+        <circle cx="682" cy="278" r="5" class="fill-ink" />
+        <circle cx="722" cy="278" r="5" class="fill-ink" />
+        <path d="M696 296 L704 296 L700 301 Z" class="fill-accent" />
+        <path d="M640 294 L612 288 M640 302 L612 304 M760 294 L788 288 M760 302 L788 304" class="stroke-ink" stroke-width="1.5" stroke-linecap="round" />
+        <rect x="622" y="292" width="50" height="34" rx="18" class="fill-ink stroke-card" stroke-width="3" />
+        <rect x="728" y="292" width="50" height="34" rx="18" class="fill-ink stroke-card" stroke-width="3" />
       </g>
+
+      <circle cx="866" cy="250" r="26" class="fill-accent" />
+      <path d="M856 250 H876 M870 243 L877 250 L870 257" class="stroke-paper" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
     </svg>
 
     <p class="meta mt-12">Error 404</p>
-    <h1 class="mt-4 max-w-[22ch] text-4xl leading-[1.15] md:text-5xl">This page is not in our index</h1>
+    <h1 class="mt-4 max-w-[22ch] text-4xl leading-[1.15] md:text-5xl">We could not find that page</h1>
     <p class="mt-6 max-w-[60ch] text-lg text-ink-soft">
       The link may be outdated or mistyped. Go back to where you were, or start again from the home page and browse the research.
     </p>
@@ -49,8 +59,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </button>
       <a
         href="/"
-        class="rounded-md bg-ink px-5 py-2.5 text-paper no-underline hover:bg-accent"
+        class="inline-flex items-center gap-2 rounded-md bg-ink px-5 py-2.5 text-paper no-underline hover:bg-accent"
       >
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5 12 3l9 7.5" />
+          <path d="M5 9.5V21h14V9.5" />
+        </svg>
         Go to the home page
       </a>
     </div>
