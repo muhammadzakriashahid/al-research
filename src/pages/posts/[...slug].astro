@@ -1,10 +1,10 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import HadithNav from '../../components/HadithNav.astro';
 import { ArrowLeft } from '@lucide/astro';
 import { formatDate, isoDate } from '../../lib/format';
 import { slugify } from '../../lib/topics';
+import TableOfContents from '../../components/TableOfContents.astro';
 
 export async function getStaticPaths() {
   const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
@@ -23,11 +23,12 @@ export async function getStaticPaths() {
 }
 
 const { post, older, newer } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 ---
 
 <BaseLayout title={post.data.title} description={post.data.abstract}>
-  <article class="pt-10 pb-16 md:pt-16">
+  <article class="pt-10 pb-16 md:pt-16 lg:grid lg:grid-cols-[minmax(0,68ch)_14rem] lg:gap-12">
+    <div class="min-w-0 max-w-[68ch]">
     <a
       href={`/topics/${slugify(post.data.category)}/`}
       class="meta mb-10 inline-flex items-center gap-1.5 no-underline hover:text-accent"
@@ -44,11 +45,10 @@ const { Content } = await render(post);
       </p>
     </header>
 
-    <div class="mt-12 lg:grid lg:grid-cols-[13rem_minmax(0,68ch)] lg:gap-16">
-      <HadithNav />
-      <div class="prose max-w-[68ch]">
-        <Content />
-      </div>
+    <TableOfContents variant="mobile" headings={headings} />
+
+    <div class="prose mt-12 max-w-[68ch] [&_h2]:scroll-mt-8">
+      <Content />
     </div>
 
     <nav class="mt-20 grid max-w-[68ch] gap-6 border-t border-rule pt-8 sm:grid-cols-2" aria-label="Entries">
@@ -73,5 +73,8 @@ const { Content } = await render(post);
         )
       }
     </nav>
+    </div>
+
+    <TableOfContents variant="desktop" headings={headings} />
   </article>
 </BaseLayout>
