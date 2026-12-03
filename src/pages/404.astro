@@ -9,8 +9,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <p class="mt-6 max-w-[60ch] text-lg text-ink-soft">
       The link may be outdated, or the address may contain a typo. The research notes are still on the home page.
     </p>
-    <p class="mt-10">
+    <p class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+      <button type="button" id="go-back" class="cursor-pointer border-0 bg-transparent p-0 hover:text-accent" style="font: inherit; color: inherit">Go back</button>
       <a href="/" class="no-underline hover:text-accent">Back to the home page</a>
     </p>
   </article>
 </BaseLayout>
+
+<script>
+  document.getElementById('go-back')?.addEventListener('click', () => {
+    if (history.length > 1) {
+      history.back();
+    } else {
+      window.location.href = '/';
+    }
+  });
+</script>
