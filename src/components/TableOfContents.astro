@@ -11,8 +11,8 @@ const listClass = 'border-l border-rule pl-4';
 
 {
   variant === 'mobile' ? (
-    <details data-toc-root class="group relative mt-8 ml-auto w-max lg:hidden">
-      <summary class="meta inline-flex min-h-11 cursor-pointer list-none items-center gap-2 py-2 hover:text-accent [&::-webkit-details-marker]:hidden">
+    <details data-toc-root class="group relative mt-8 w-full border-y border-rule lg:hidden">
+      <summary class="meta flex min-h-11 w-full cursor-pointer list-none items-center justify-end gap-2 py-2 hover:text-accent [&::-webkit-details-marker]:hidden">
         <span>On this page</span>
         <ChevronDown size={16} aria-hidden="true" class="transition-transform group-open:rotate-180" />
       </summary>
