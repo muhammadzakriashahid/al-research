@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { ArrowLeft, ArrowUpRight, Telescope } from '@lucide/astro';
+import { ArrowLeft, ArrowUpRight } from '@lucide/astro';
 import { formatDate, isoDate } from '../lib/format';
 import { getPublishedPosts } from '../lib/topics';
 
@@ -10,14 +10,22 @@ const recent = (await getPublishedPosts()).slice(0, 3);
 <BaseLayout title="Page not found" description="This page could not be found.">
   <section class="pt-10 pb-16 md:pt-16">
     <p class="meta">Error 404 · Page not found</p>
-    <div class="mt-6 flex items-end gap-6 md:gap-10">
+    <div class="mt-6 flex items-center gap-6 md:gap-12">
       <p class="font-serif text-[7rem] leading-none italic text-accent md:text-[10rem]" aria-hidden="true">404</p>
-      <Telescope
-        size={88}
-        strokeWidth={1}
+      <svg
+        viewBox="0 0 120 120"
+        class="group mb-2 size-24 shrink-0 text-ink-soft md:size-36"
+        fill="none"
         aria-hidden="true"
-        class="mb-4 shrink-0 text-ink-soft transition-transform duration-500 ease-out hover:-rotate-6 md:mb-8 md:size-[7rem]"
-      />
+      >
+        <circle cx="60" cy="60" r="56" stroke="currentColor" stroke-width="1" opacity=".35" />
+        <circle cx="60" cy="60" r="49" stroke="currentColor" stroke-width="2.5" stroke-dasharray="0.6 4.5" opacity=".6" />
+        <g class="origin-center transition-transform duration-700 ease-out group-hover:rotate-[35deg]">
+          <path d="M60 22 L66 60 L54 60 Z" fill="var(--color-accent)" />
+          <path d="M60 98 L54 60 L66 60 Z" fill="currentColor" opacity=".35" />
+        </g>
+        <circle cx="60" cy="60" r="3.5" fill="var(--color-paper)" stroke="currentColor" stroke-width="1.5" />
+      </svg>
     </div>
     <h1 class="mt-8 max-w-[22ch] text-4xl leading-[1.15] md:text-5xl">This page is not in the archive</h1>
     <p class="mt-6 max-w-[60ch] text-lg text-ink-soft">
