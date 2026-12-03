@@ -6,35 +6,35 @@
 
 A minimalist research journal for Islamic questions, where every claim sits next to the evidence that supports it.
 
-<sub>Astro · Tailwind CSS · Content Collections · Cloudflare Pages</sub>
-
 **[Read the journal](https://al-research.pages.dev)** · **[Design guide](https://al-research.pages.dev/design)**
+
+<sub>Astro · Tailwind CSS · Content Collections · Cloudflare Pages</sub>
 
 </div>
 
 ---
 
-## Why this exists
+## How it works
 
 Most online answers arrive as a verdict. This site works the other way round. Each post lays out the texts, the book and hadith references, the scholarly positions, and the reasoning, then states what follows.
-
-> Read the evidence first. Form the view second.
 
 <p align="center">
   <img src="docs/assets/al-research-flow.svg" width="640" alt="Question, then evidence, then verdict">
 </p>
 
-## What is inside
+> Read the evidence first. Form the view second.
 
-- **Research posts** written in Markdown and MDX, with a typeset reading view.
+## Features
+
+- **Research posts** in Markdown and MDX, with a typeset reading view.
 - **Evidence cards** that group hadiths by book, with numbers linked to [sunnah.com](https://sunnah.com).
 - **Arabic and English side by side**, with right-to-left text handled properly.
 - **Search** across titles, abstracts, and tags.
 - **Light and dark themes**, switched from the header.
-- **A subscribe form** in the footer. Submissions go straight to the inbox of the Web3Forms key owner. There is no database and no backend.
+- **Subscribe form** in the footer. Submissions go straight to the inbox of the Web3Forms key owner, with no database or backend.
 - **Home screen icons** for iOS and Android, with a web app manifest.
 
-## Run it locally
+## Getting started
 
 ```bash
 git clone https://github.com/muhammadzakriashahid/al-research.git
@@ -44,11 +44,17 @@ echo "PUBLIC_WEB3FORMS_KEY=your-key-here" > .env
 npm run dev
 ```
 
-Open http://localhost:4321.
+Then open http://localhost:4321.
 
-## Write a post
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the dev server |
+| `npm run build` | Build the static site into `dist/` |
+| `npm run preview` | Serve the built site locally |
 
-Add a file to `src/content/posts/`. Frontmatter fields are validated by the collection schema in `src/content/config.ts`:
+## Writing a post
+
+Add a Markdown or MDX file to `src/content/posts/`. The frontmatter is validated against the collection schema in `src/content/config.ts`:
 
 ```mdx
 ---
@@ -62,17 +68,9 @@ draft: false
 
 Set `draft: true` to keep a post out of the build.
 
-## Commands
+## Deploying
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Start the dev server at `localhost:4321` |
-| `npm run build` | Build the static site into `dist/` |
-| `npm run preview` | Serve the built site locally |
-
-## Deploy
-
-Deployed on Cloudflare Pages from GitHub. Every push to `main` triggers a build.
+The site is deployed to Cloudflare Pages from GitHub. Every push to `main` triggers a build.
 
 | Setting | Value |
 |---|---|
@@ -80,9 +78,26 @@ Deployed on Cloudflare Pages from GitHub. Every push to `main` triggers a build.
 | Build output directory | `dist` |
 | Environment variable | `PUBLIC_WEB3FORMS_KEY` |
 
+## Project layout
+
+```text
+src/
+├── components/   Reusable UI pieces: search, post and evidence cards, contact form
+├── content/      Content collection config and posts
+├── layouts/      BaseLayout.astro, shared head and footer
+├── pages/        Routes: index, posts, topics, contact, design guide
+└── styles/       global.css with design tokens and fonts
+public/           Icons, manifest, self-hosted fonts
+docs/assets/      Images used in this README
+```
+
+## Design
+
+Design tokens, fonts, and typography rules are documented on the [design guide](https://al-research.pages.dev/design). When you add, change, or remove a component, colour token, font, or typography rule, update `src/pages/design.astro` in the same change.
+
 ## Contributing
 
-Issues and suggestions are welcome. For changes to design, keep `src/pages/design.astro` in sync with any component, colour token, font, or typography rule.
+Issues and suggestions are welcome.
 
 ## Licence
 
