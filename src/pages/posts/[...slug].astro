@@ -23,7 +23,7 @@ export async function getStaticPaths() {
 }
 
 const { post, older, newer } = Astro.props;
-const { Content, headings } = await render(post);
+const { Content } = await render(post);
 ---
 
 <BaseLayout title={post.data.title} description={post.data.abstract}>
@@ -45,9 +45,9 @@ const { Content, headings } = await render(post);
       </p>
     </header>
 
-    <TableOfContents variant="mobile" headings={headings} />
+    <TableOfContents variant="mobile" />
 
-    <div class="prose mt-12 max-w-[68ch] [&_h2]:scroll-mt-8">
+    <div class="prose mt-12 max-w-[68ch] [&_h2]:scroll-mt-8 [&_h3]:scroll-mt-8">
       <Content />
     </div>
 
@@ -75,6 +75,6 @@ const { Content, headings } = await render(post);
     </nav>
     </div>
 
-    <TableOfContents variant="desktop" headings={headings} />
+    <TableOfContents variant="desktop" />
   </article>
 </BaseLayout>

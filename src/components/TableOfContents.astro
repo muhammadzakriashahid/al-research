@@ -2,71 +2,106 @@
 import { ChevronDown } from '@lucide/astro';
 
 interface Props {
-  headings: { depth: number; slug: string; text: string }[];
   variant: 'mobile' | 'desktop';
 }
 
-const { headings, variant } = Astro.props;
-const sections = headings.filter((heading) => heading.depth === 2);
-const linkClass =
-  'block py-2.5 font-serif text-[0.95rem] leading-snug text-ink-soft no-underline hover:text-accent aria-[current=location]:text-accent';
+const { variant } = Astro.props;
+const listClass = 'border-l border-rule pl-4';
 ---
 
 {
-  sections.length > 1 &&
-    (variant === 'mobile' ? (
-      <details class="group mt-8 border-y border-rule lg:hidden">
-        <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-2 meta hover:text-accent [&::-webkit-details-marker]:hidden">
-          <span>Jump to section</span>
-          <ChevronDown size={16} aria-hidden="true" class="transition-transform group-open:rotate-180" />
-        </summary>
-        <ol class="mb-3 border-l border-rule pl-4">
-          {sections.map((section) => (
-            <li>
-              <a href={`#${section.slug}`} class={linkClass} data-toc-link>
-                {section.text}
-              </a>
-            </li>
-          ))}
-        </ol>
-      </details>
-    ) : (
-      <nav aria-label="Sections" class="hidden lg:sticky lg:top-24 lg:block lg:self-start lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
-        <ol class="border-l border-rule pl-4">
-          {sections.map((section) => (
-            <li>
-              <a href={`#${section.slug}`} class={linkClass} data-toc-link>
-                {section.text}
-              </a>
-            </li>
-          ))}
-        </ol>
-      </nav>
-    ))
+  variant === 'mobile' ? (
+    <details data-toc-root class="group relative mt-8 ml-auto w-max lg:hidden">
+      <summary class="meta inline-flex min-h-11 cursor-pointer list-none items-center gap-2 py-2 hover:text-accent [&::-webkit-details-marker]:hidden">
+        <span>On this page</span>
+        <ChevronDown size={16} aria-hidden="true" class="transition-transform group-open:rotate-180" />
+      </summary>
+      <div class="absolute right-0 top-full z-20 mt-2 max-h-[65vh] w-[min(22rem,calc(100vw-3rem))] overflow-y-auto rounded-xl border border-card-edge bg-card p-4 shadow-[0_8px_24px_rgba(0,0,0,0.12)]">
+        <a href="#" data-toc-top class="block py-2.5 font-serif text-[0.95rem] text-accent no-underline hover:underline">
+          Return to top
+        </a>
+        <ol data-toc-list class="mt-2 border-t border-rule pt-2"></ol>
+      </div>
+    </details>
+  ) : (
+    <nav
+      data-toc-root
+      aria-label="Sections"
+      class="hidden lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-8rem)] lg:self-start lg:overflow-y-auto"
+    >
+      <ol data-toc-list class={listClass}></ol>
+    </nav>
+  )
 }
 
 <script>
-  const links = document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]');
-  // Hashes stay percent-encoded for non-ASCII headings (e.g. aḥādīth), while element ids are decoded.
-  const idOf = (link: HTMLAnchorElement) => decodeURIComponent(link.hash.slice(1));
-  const targets = Array.from(links, (link) => document.getElementById(idOf(link))).filter(
-    (el): el is HTMLElement => el !== null,
-  );
+  const ITEM_CLASS =
+    'block py-2 font-serif text-[0.95rem] leading-snug text-ink-soft no-underline hover:text-accent aria-[current=location]:text-accent';
+  const PART_CLASS =
+    'block py-1.5 text-sm leading-snug text-ink-soft no-underline hover:text-accent aria-[current=location]:text-accent';
 
-  const setCurrent = (id: string) => {
-    links.forEach((link) => {
-      if (idOf(link) === id) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
+  const prose = document.querySelector('.prose');
+  const parts = prose ? [...prose.querySelectorAll<HTMLHeadingElement>('h2, h3')] : [];
+
+  if (!parts.length) {
+    document.querySelectorAll('[data-toc-root]').forEach((el) => el.remove());
+  } else {
+    parts.forEach((part, index) => {
+      part.id ||= `part-${index + 1}`;
     });
-  };
 
-  // The current section is the last heading that has scrolled past a line near the top.
-  if (targets.length) {
+    const makeLink = (part: HTMLElement, className: string) => {
+      const link = document.createElement('a');
+      link.href = `#${part.id}`;
+      link.className = className;
+      link.dataset.tocLink = '';
+      link.textContent = part.textContent?.trim() ?? '';
+      return link;
+    };
+
+    // Sections (h2) hold their parts (h3) as a nested list.
+    document.querySelectorAll<HTMLOListElement>('[data-toc-list]').forEach((list) => {
+      let section: HTMLLIElement | null = null;
+      parts.forEach((part) => {
+        const item = document.createElement('li');
+        if (part.tagName === 'H2') {
+          item.append(makeLink(part, ITEM_CLASS));
+          list.append(item);
+          section = item;
+          return;
+        }
+        item.append(makeLink(part, PART_CLASS));
+        if (section) {
+          let children = section.querySelector('ol');
+          if (!children) {
+            children = document.createElement('ol');
+            children.className = 'mb-2 ml-1 border-l border-rule pl-3';
+            section.append(children);
+          }
+          children.append(item);
+        } else {
+          list.append(item);
+        }
+      });
+    });
+
+    const links = document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]');
+    // Hashes stay percent-encoded for non-ASCII headings (e.g. aḥādīth), while element ids are decoded.
+    const idOf = (link: HTMLAnchorElement) => decodeURIComponent(link.hash.slice(1));
+
+    const setCurrent = (id: string) => {
+      links.forEach((link) => {
+        if (idOf(link) === id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    };
+
+    // The current part is the last heading that has scrolled past a line near the top.
     let frame = 0;
     const update = () => {
       frame = 0;
       const line = window.innerHeight * 0.25;
-      const passed = targets.filter((target) => target.getBoundingClientRect().top <= line);
+      const passed = parts.filter((part) => part.getBoundingClientRect().top <= line);
       setCurrent(passed.length ? passed[passed.length - 1].id : '');
     };
     window.addEventListener(
@@ -77,13 +112,13 @@ const linkClass =
       { passive: true },
     );
     update();
-  }
 
-  // Collapse the phone list once a section is chosen.
-  document.querySelectorAll<HTMLAnchorElement>('details [data-toc-link]').forEach((link) => {
-    link.addEventListener('click', () => {
-      const details = link.closest('details');
-      if (details) details.open = false;
+    // Close the phone dropdown once a choice is made.
+    document.querySelectorAll<HTMLAnchorElement>('details a').forEach((link) => {
+      link.addEventListener('click', () => {
+        const details = link.closest('details');
+        if (details) details.open = false;
+      });
     });
-  });
+  }
 </script>
