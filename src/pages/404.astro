@@ -4,18 +4,34 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout title="Page not found" description="This page could not be found.">
   <article class="pt-8 pb-24">
-    <img
-      src="/images/404-cat.png"
-      width="945"
-      height="768"
-      alt="A cat peeking over a ledge beside a question mark and a paper plane"
-      class="mx-auto w-full max-w-2xl h-auto rounded-md border border-rule"
-    />
+    <div class="relative grid items-center overflow-hidden rounded-md border border-white/10 bg-[#161511] text-[#f1ead9] md:grid-cols-[1fr_1.1fr]">
+      <div class="px-8 pt-12 pb-16 md:px-12">
+        <p class="font-serif text-[7rem] leading-none md:text-[9rem]" aria-hidden="true">404</p>
+        <p class="mt-6 font-mono text-sm tracking-[0.3em] text-[#f1ead9]/70 uppercase">Page not found</p>
+      </div>
+      <img
+        src="/images/404-cat.png"
+        width="945"
+        height="768"
+        alt="A cat peeking over a ledge beside a question mark and a paper plane"
+        class="block h-auto w-full"
+      />
+      <a
+        href="/"
+        aria-label="Go to the home page"
+        class="absolute right-6 bottom-6 grid h-12 w-12 place-items-center rounded-full bg-accent text-paper no-underline hover:scale-105 transition-transform"
+      >
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
+        </svg>
+      </a>
+    </div>
 
     <p class="meta mt-12">Error 404</p>
     <h1 class="mt-4 max-w-[22ch] text-4xl leading-[1.15] md:text-5xl">We could not find that page</h1>
     <p class="mt-6 max-w-[60ch] text-lg text-ink-soft">
-      The link may be outdated or mistyped. Go back to where you were, or start again from the home page and browse the research.
+      The link may be outdated, or the address may have a typo. Try going back, or start again from the home page.
     </p>
 
     <div class="mt-10 flex flex-wrap items-center gap-4">
