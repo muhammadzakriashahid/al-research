@@ -4,39 +4,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout title="Page not found" description="This page could not be found.">
   <article class="pt-8 pb-24">
-    <svg viewBox="0 0 960 320" class="w-full h-auto" role="img" aria-label="A 404 with a cat peeking up from the bottom edge, a question mark, and a paper plane flying off">
-      <defs>
-        <clipPath id="card-clip">
-          <rect x="1" y="1" width="958" height="318" rx="6" />
-        </clipPath>
-      </defs>
-      <rect x="1" y="1" width="958" height="318" rx="6" class="fill-card stroke-rule" stroke-width="2" />
-
-      <text x="72" y="196" font-family="Source Serif 4, Georgia, serif" font-size="150" font-weight="600" letter-spacing="-5" class="fill-ink">404</text>
-      <text x="72" y="256" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="16" letter-spacing="3" class="fill-ink-soft">PAGE NOT FOUND</text>
-
-      <path d="M560 214 C620 150 700 226 796 128" class="stroke-rule" stroke-width="2" stroke-dasharray="6 8" fill="none" stroke-linecap="round" />
-      <path d="M796 120 L832 104 L814 142 L806 128 Z" class="stroke-ink" stroke-width="2" fill="none" stroke-linejoin="round" />
-      <text x="612" y="136" font-family="Source Serif 4, Georgia, serif" font-size="54" class="fill-ink-soft">?</text>
-      <path d="M598 240 L616 230 M594 262 L616 262" class="stroke-ink-soft" stroke-width="2.5" stroke-linecap="round" />
-
-      <g clip-path="url(#card-clip)">
-        <path d="M640 262 L646 210 L674 238 Z" class="fill-ink" stroke-linejoin="round" />
-        <path d="M760 262 L754 210 L726 238 Z" class="fill-ink" stroke-linejoin="round" />
-        <ellipse cx="700" cy="278" rx="62" ry="50" class="fill-ink" />
-        <circle cx="680" cy="276" r="11" class="fill-paper" />
-        <circle cx="720" cy="276" r="11" class="fill-paper" />
-        <circle cx="682" cy="278" r="5" class="fill-ink" />
-        <circle cx="722" cy="278" r="5" class="fill-ink" />
-        <path d="M696 296 L704 296 L700 301 Z" class="fill-accent" />
-        <path d="M640 294 L612 288 M640 302 L612 304 M760 294 L788 288 M760 302 L788 304" class="stroke-ink" stroke-width="1.5" stroke-linecap="round" />
-        <rect x="622" y="292" width="50" height="34" rx="18" class="fill-ink stroke-card" stroke-width="3" />
-        <rect x="728" y="292" width="50" height="34" rx="18" class="fill-ink stroke-card" stroke-width="3" />
-      </g>
-
-      <circle cx="866" cy="250" r="26" class="fill-accent" />
-      <path d="M856 250 H876 M870 243 L877 250 L870 257" class="stroke-paper" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-    </svg>
+    <img
+      src="/images/404-cat.png"
+      width="945"
+      height="768"
+      alt="A cat peeking over a ledge beside a question mark and a paper plane"
+      class="mx-auto w-full max-w-2xl h-auto rounded-md border border-rule"
+    />
 
     <p class="meta mt-12">Error 404</p>
     <h1 class="mt-4 max-w-[22ch] text-4xl leading-[1.15] md:text-5xl">We could not find that page</h1>
