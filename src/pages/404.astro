@@ -1,27 +1,29 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { ArrowLeft, ArrowUpRight } from '@lucide/astro';
+import { formatDate, isoDate } from '../lib/format';
+import { getPublishedPosts } from '../lib/topics';
+
+const recent = (await getPublishedPosts()).slice(0, 3);
 ---
 
 <BaseLayout title="Page not found" description="This page could not be found.">
-  <article class="pt-8 pb-24">
-    <div class="rounded-md border border-rule bg-card px-8 pt-12 pb-16 text-ink md:px-12">
-      <p class="font-serif text-[7rem] leading-none md:text-[9rem]" aria-hidden="true">404</p>
-      <p class="mt-6 font-mono text-sm tracking-[0.3em] text-ink-soft uppercase">Page not found</p>
-    </div>
-
-    <p class="meta mt-10">Error 404</p>
-    <h1 class="mt-4 max-w-[22ch] text-4xl leading-[1.15] md:text-5xl">We could not find that page</h1>
+  <section class="pt-10 pb-16 md:pt-16">
+    <p class="meta">Error 404 · Page not found</p>
+    <p class="mt-6 font-serif text-[7rem] leading-none italic text-accent md:text-[10rem]" aria-hidden="true">404</p>
+    <h1 class="mt-8 max-w-[22ch] text-4xl leading-[1.15] md:text-5xl">This page is not in the archive</h1>
     <p class="mt-6 max-w-[60ch] text-lg text-ink-soft">
-      The link may be outdated, or the address may have a typo. Try going back, or start again from the home page.
+      The link may be outdated, or the address may have a typo. Go back, or start again from the latest entries below.
     </p>
 
     <div class="mt-10 flex flex-wrap items-center gap-4">
       <button
         type="button"
         id="go-back"
-        class="cursor-pointer rounded-md border border-rule bg-card px-5 py-2.5 text-ink hover:border-accent hover:text-accent"
+        class="inline-flex cursor-pointer items-center gap-2 rounded-md border border-rule bg-card px-5 py-2.5 text-ink hover:border-accent hover:text-accent"
         style="font: inherit"
       >
+        <ArrowLeft size={16} aria-hidden="true" />
         Go back
       </button>
       <a
@@ -31,7 +33,27 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         Go to the home page
       </a>
     </div>
-  </article>
+  </section>
+
+  {recent.length > 0 && (
+    <section class="pb-24">
+      <p class="meta">Recently published</p>
+      <ol class="mt-6 divide-y divide-rule border-y border-rule">
+        {recent.map((post, index) => (
+          <li class="relative flex items-baseline gap-6 py-6">
+            <span class="meta w-8 shrink-0" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <div class="min-w-0 flex-1">
+              <time class="meta" datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
+              <h2 class="mt-2 text-2xl leading-snug md:text-[1.6rem]">
+                <a href={`/posts/${post.id}/`} class="no-underline after:absolute after:inset-0 hover:text-accent">{post.data.title}</a>
+              </h2>
+            </div>
+            <ArrowUpRight size={22} class="mt-1 shrink-0 text-ink-soft" aria-hidden="true" />
+          </li>
+        ))}
+      </ol>
+    </section>
+  )}
 </BaseLayout>
 
 <script>
