@@ -218,8 +218,8 @@ const sections = [
             <ArabicText>لَا وِتْرَانِ فِي لَيْلَةٍ</ArabicText>
             <Translation narrator="Narrator line">Translated text with a <mark>key phrase</mark> highlighted.</Translation>
           </EvidenceCard>
-          <p class="meta">Book checklist · two columns from the sm breakpoint, ticked accent squares. Header has a collapse toggle that shows the total book count while collapsed</p>
-          <BookChecklist books={['Sample Book One', 'Sample Book Two', 'Sample Book Three']} />
+          <p class="meta">Book checklist · two columns from the sm breakpoint, ticked accent squares.           Header has a collapse toggle that shows the total book count while collapsed. Titles with a url are muted underlined links that open in a new tab</p>
+                    <BookChecklist books={[{ title: 'Sample Book One', url: '#components' }, { title: 'Sample Book Two' }, { title: 'Sample Book Three' }]} />
         </div>
 
         <div class="grid gap-12 md:grid-cols-2">
