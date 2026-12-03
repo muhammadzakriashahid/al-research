@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" description="This page could not be found.">
+  <article class="pt-8 pb-24">
+    <p class="meta">Error 404</p>
+    <h1 class="mt-4 max-w-[22ch] text-4xl leading-[1.15] md:text-5xl">This page has moved or does not exist</h1>
+    <p class="mt-6 max-w-[60ch] text-lg text-ink-soft">
+      The link may be outdated, or the address may contain a typo. The research notes are still on the home page.
+    </p>
+    <p class="mt-10">
+      <a href="/" class="no-underline hover:text-accent">Back to the home page</a>
+    </p>
+  </article>
+</BaseLayout>
