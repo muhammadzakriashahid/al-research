@@ -4,7 +4,7 @@
 
 A minimalist research journal for Islamic questions, where every claim sits next to the evidence that supports it. Sources first, conclusions after.
 
-<img src="docs/assets/al-research-banner.svg" width="720" alt="al-research banner">
+<img src="docs/assets/al-research-banner.svg?v=2" width="720" alt="al-research banner">
 
 **[Read the journal](https://al-research.pages.dev)** · **[Design guide](https://al-research.pages.dev/design)**
 
@@ -19,7 +19,7 @@ Astro · Tailwind CSS · Content Collections · Cloudflare Pages
 Most online answers arrive as a verdict. This site works the other way round. Each post lays out the texts, the book and hadith references, the scholarly positions, and the reasoning, then states what follows.
 
 <p align="center">
-  <img src="docs/assets/al-research-flow.svg" width="640" alt="Question, then evidence, then verdict">
+  <img src="docs/assets/al-research-flow.svg?v=2" width="640" alt="Question, then evidence, then verdict">
 </p>
 
 > Read the evidence first. Form the view second.
