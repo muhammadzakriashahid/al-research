@@ -115,6 +115,18 @@
     letter-spacing: 0.01em;
     color: var(--color-ink-soft);
   }
+
+  /* Links inside evidence cards (including footnotes) match the card's meta links. */
+  article.not-prose a {
+    color: var(--color-ink-soft);
+    text-decoration: underline;
+    text-decoration-color: var(--color-rule);
+    text-underline-offset: 4px;
+  }
+
+  article.not-prose a:hover {
+    color: var(--color-accent);
+  }
 }
 
 /* Key phrases in evidence quotes: a flat band behind the text. Colours come from the theme tokens. */
