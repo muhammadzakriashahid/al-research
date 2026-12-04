@@ -1,3 +1,11 @@
-<div dir="rtl" lang="ar" class="rounded-sm border-r-[3px] border-rule bg-pre px-6 py-5 text-right font-arabic text-xl leading-loose md:text-2xl">
+---
+interface Props {
+  tone?: 'lavender';
+}
+
+const { tone } = Astro.props;
+---
+
+<div dir="rtl" lang="ar" class:list={['rounded-sm border-r-[3px] border-rule px-6 py-5 text-right font-arabic text-xl leading-loose md:text-2xl', 'bg-pre']}>
   <slot />
 </div>

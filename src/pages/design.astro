@@ -15,6 +15,7 @@ const colors = [
   { name: 'Rule', token: 'rule', use: 'Dividers and borders', light: '#d6cfbf', dark: '#3a372f' },
   { name: 'Accent', token: 'accent', use: 'Links, hover, required markers', light: '#7a2e1f', dark: '#e8907a' },
   { name: 'Highlight', token: 'highlight', use: 'Key phrases in evidence quotes (mark). Text inside uses Ink for contrast of about 12.8:1 light and 7.4:1 dark', light: '#c4e8d2', dark: '#24513a' },
+  { name: 'Highlight amber', token: 'highlight-amber', use: 'Scholarly commentary and notes (mark.hl-amber). Ink on top keeps contrast above 12:1', light: '#f2d98f', dark: '#5a4718' },
   { name: 'Card', token: 'card', use: 'Post card surface', light: '#ffffff', dark: '#22201b' },
   { name: 'Card edge', token: 'card-edge', use: 'Card border and stacked layer', light: '#e7e4dd', dark: '#3a372f' },
   { name: 'Code', token: 'pre', use: 'Code block background, Arabic and quote blocks', light: '#ebe6d9', dark: '#27241f' },
@@ -225,8 +226,9 @@ const sections = [
 
         <div class="grid gap-12 md:grid-cols-2">
           <div class="flex flex-col gap-4">
-            <p class="meta">Arabic block · right-to-left, rule on the right</p>
+            <p class="meta">Arabic block · right-to-left, rule on the right. Neutral background for Qur’an, tafsir and ḥadīth alike</p>
             <ArabicText>وَحَدَّثَنَا مُحَمَّدُ بْنُ الْمُثَنَّى</ArabicText>
+            <ArabicText>وَمِنَ النَّاسِ مَنْ يَشْتَرِي لَهْوَ الْحَدِيثِ</ArabicText>
           </div>
 
           <div class="flex flex-col gap-4">
@@ -242,8 +244,8 @@ const sections = [
           </div>
 
           <div class="flex flex-col gap-4">
-            <p class="meta">Highlight · mark, for key phrases only</p>
-            <p>Ordinary text with a <mark>key phrase</mark> inside it.</p>
+            <p class="meta">Highlight · mark, for key phrases only. Amber (mark.hl-amber) marks commentary</p>
+            <p>Ordinary text with a <mark>key phrase</mark> and a <mark class="hl-amber">commentary phrase</mark> inside it.</p>
           </div>
 
           <div class="flex flex-col gap-4">

@@ -54,6 +54,7 @@
   --color-a: #2f7a5a;
   --color-highlight: #c4e8d2;
   --color-highlight-ink: #1d1c1a;
+  --color-highlight-amber: #f2d98f;
 }
 
 :root[data-theme="dark"] {
@@ -69,6 +70,7 @@
   --color-a: #7fc79c;
   --color-highlight: #24513a;
   --color-highlight-ink: #ece8df;
+  --color-highlight-amber: #5a4718;
   color-scheme: dark;
 }
 
@@ -137,6 +139,11 @@ mark {
   border-radius: 2px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
+}
+
+/* Amber marks commentary and scholarly notes. */
+mark.hl-amber {
+  background-color: var(--color-highlight-amber);
 }
 
 /* Reading view: serif body, mono code, accent links, no decorative chrome. */
