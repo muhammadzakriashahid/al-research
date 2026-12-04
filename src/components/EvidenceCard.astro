@@ -1,14 +1,13 @@
 ---
 interface Props {
   badge: string;
-  grade?: string;
   title: string;
   href?: string;
   meta?: string;
   author?: string;
 }
 
-const { badge, grade, title, href, meta, author } = Astro.props;
+const { badge, title, href, meta, author } = Astro.props;
 const uid = crypto.randomUUID().slice(0, 8);
 ---
 
@@ -24,7 +23,6 @@ const uid = crypto.randomUUID().slice(0, 8);
       {author && <p class="meta mt-1">Author: {author}</p>}
     </div>
     <div class="ml-auto flex shrink-0 items-center gap-2">
-      {grade && <span class="meta rounded-md border border-rule px-2.5 py-1 text-[0.7rem] tracking-[0.14em]">{grade}</span>}
       <span class="meta rounded-md border border-rule px-2.5 py-1 text-[0.7rem] tracking-[0.14em]">{badge}</span>
       <button
         type="button"
@@ -41,7 +39,7 @@ const uid = crypto.randomUUID().slice(0, 8);
       </button>
     </div>
   </header>
-  <div id={`evidence-body-${uid}`} class="space-y-6 px-6 py-6 md:px-8 md:py-8" data-evidence-body>
+  <div id={`evidence-body-${uid}`} class="space-y-6 px-6 py-6 md:px-8 md:py-8 [&>[data-hadith]+*]:border-t [&>[data-hadith]+*]:border-ink-soft/40 [&>[data-hadith]+*]:pt-8" data-evidence-body>
     <slot />
   </div>
 </article>

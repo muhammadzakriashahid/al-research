@@ -4,13 +4,21 @@ interface Props {
   isnad?: string;
   num?: string;
   numHref?: string;
-  grade?: 'sahih' | 'hasan';
+  grade?: 'sahih' | 'hasan' | 'daif' | 'mawdu';
+  gradeHref?: string;
 }
 
-const { narrator, isnad, num, numHref, grade } = Astro.props;
+const { narrator, isnad, num, numHref, grade, gradeHref } = Astro.props;
 
-const gradeLabels = { sahih: 'ṢAḤĪḤ', hasan: 'ḤASAN' };
-const gradeTones = { sahih: 'bg-a/10 text-a', hasan: 'bg-q/10 text-q' };
+const gradeLabels = { sahih: 'ṢAḤĪḤ', hasan: 'ḤASAN', daif: 'ḌAʿĪF', mawdu: 'MAWḌŪʿ' };
+const gradeTones = {
+  sahih: 'bg-a/15 text-a',
+  hasan: 'bg-a/5 text-a ring-1 ring-inset ring-a/40',
+  daif: 'bg-q/15 text-q',
+  mawdu: 'bg-accent/15 text-accent',
+};
+const gradeClass = (tone: string) =>
+  `meta inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.68rem] font-semibold tracking-[0.16em] transition-opacity hover:opacity-75 ${tone}`;
 ---
 
 <div class="space-y-2" data-hadith>
@@ -26,7 +34,11 @@ const gradeTones = { sahih: 'bg-a/10 text-a', hasan: 'bg-q/10 text-q' };
   </div>
   {grade && (
     <div class="flex justify-end">
-      <span class={`meta inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.68rem] font-semibold tracking-[0.16em] ${gradeTones[grade]}`}><span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>{gradeLabels[grade]}</span>
+      {gradeHref ? (
+        <a href={gradeHref} target="_blank" rel="noopener" class={gradeClass(gradeTones[grade])}><span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>{gradeLabels[grade]}</a>
+      ) : (
+        <span class={gradeClass(gradeTones[grade])}><span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>{gradeLabels[grade]}</span>
+      )}
     </div>
   )}
 </div>

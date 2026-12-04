@@ -229,8 +229,13 @@ const sections = [
           </div>
 
           <div class="flex flex-col gap-4">
-            <p class="meta">Translation · narrator line, rule on the left. Optional grade pill, right-aligned under the text: a status dot and label on a 10% tint. Ṣaḥīḥ uses the green token, Ḥasan the ochre token</p>
-            <Translation narrator="Narrator line" grade="sahih">Translated text in serif.</Translation>
+            <p class="meta">Translation · narrator line, rule on the left. Optional grade pill, right-aligned under the text: a status dot and label. Colour follows the standing of the grade: Ṣaḥīḥ solid green (--color-a), Ḥasan a lighter green with a ring (accepted, slightly lower), Ḍaʿīf ochre (--color-q, weak, caution), Mawḍūʿ rust (--color-accent, fabricated, rejected). An optional gradeHref makes the pill a link to the grading source</p>
+            <div class="flex flex-col gap-3">
+              <Translation narrator="Narrator line" grade="sahih" gradeHref="https://dorar.net/h/uE944TPF">Translated text in serif.</Translation>
+              <Translation narrator="Narrator line" grade="hasan">Translated text in serif.</Translation>
+              <Translation narrator="Narrator line" grade="daif">Translated text in serif.</Translation>
+              <Translation narrator="Narrator line" grade="mawdu">Translated text in serif.</Translation>
+            </div>
           </div>
 
           <div class="flex flex-col gap-4">
