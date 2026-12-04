@@ -1,0 +1,23 @@
+---
+interface Props {
+  grade: 'sahih' | 'hasan' | 'daif' | 'mawdu';
+  href?: string;
+}
+
+const { grade, href } = Astro.props;
+
+const labels = { sahih: 'ṢAḤĪḤ', hasan: 'ḤASAN', daif: 'ḌAʿĪF', mawdu: 'MAWḌŪʿ' };
+const tones = {
+  sahih: 'bg-a/15 text-a',
+  hasan: 'bg-a/5 text-a ring-1 ring-inset ring-a/40',
+  daif: 'bg-q/15 text-q',
+  mawdu: 'bg-accent/15 text-accent',
+};
+const className = `meta inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.68rem] font-semibold tracking-[0.16em] transition-opacity hover:opacity-75 ${tones[grade]}`;
+---
+
+{href ? (
+  <a href={href} target="_blank" rel="noopener" class={className}><span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>{labels[grade]}</a>
+) : (
+  <span class={className}><span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>{labels[grade]}</span>
+)}
