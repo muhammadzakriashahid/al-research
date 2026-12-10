@@ -55,7 +55,8 @@
   --color-highlight: #c4e8d2;
   --color-highlight-ink: #1d1c1a;
   --color-highlight-amber: #f2d98f;
-  --color-highlight-daif: #f0cbbf;
+  --color-highlight-daif: #362822;
+  --color-highlight-daif-ink: #e8907a;
 }
 
 :root[data-theme="dark"] {
@@ -72,7 +73,8 @@
   --color-highlight: #24513a;
   --color-highlight-ink: #ece8df;
   --color-highlight-amber: #5a4718;
-  --color-highlight-daif: #e8907a;
+  --color-highlight-daif: #5a2418;
+  --color-highlight-daif-ink: #f6c3b3;
   color-scheme: dark;
 }
 
@@ -148,10 +150,10 @@ mark.hl-amber {
   background-color: var(--color-highlight-amber);
 }
 
-/* Daif narrations use the Mawḍūʿ pill's rust accent. Dark ink keeps contrast on both tones. */
+/* Daif narrations use the Mawḍūʿ pill's dark rust tone with its salmon text. */
 mark.hl-daif {
   background-color: var(--color-highlight-daif);
-  color: #1d1c1a;
+  color: var(--color-highlight-daif-ink);
 }
 
 /* Reading view: serif body, mono code, accent links, no decorative chrome. */
