@@ -22,7 +22,7 @@ const { narrator, isnad, num, numHref, grade, gradeHref } = Astro.props;
       {narrator}
     </p>
     {isnad && <p class="meta mt-1 leading-relaxed">{isnad}</p>}
-    <p class="mt-1"><slot /></p>
+    <div class="mt-1"><slot /></div>
   </div>
   {grade && (
     <div class="flex justify-end">
