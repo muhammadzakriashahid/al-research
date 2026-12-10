@@ -125,7 +125,7 @@ const listClass = 'border-l border-rule pl-4';
       entries.forEach((entry) => {
         const item = document.createElement('li');
         const row = document.createElement('div');
-        row.className = 'flex items-start gap-1';
+        row.className = 'flex items-center gap-1';
 
         const link = document.createElement('a');
         link.href = `#${entry.el.id}`;
@@ -143,7 +143,7 @@ const listClass = 'border-l border-rule pl-4';
         group += 1;
         const children = document.createElement('ol');
         children.id = `toc-group-${group}`;
-        children.className = 'mb-2 ml-1 border-l border-rule pl-3';
+        children.className = 'mb-1 ml-1 border-l border-rule pl-3';
         render(children, entry.children, depth + 1);
 
         const toggle = document.createElement('button');
