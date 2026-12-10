@@ -71,6 +71,8 @@ const listClass = 'border-l border-rule pl-4';
   let parent: Entry | null = null;
 
   for (const node of nodes) {
+    if (node.closest('[data-book-checklist]')) continue;
+
     if (node.tagName === 'H2') {
       section = make(node, clean(node));
       sections.push(section);
@@ -101,6 +103,11 @@ const listClass = 'border-l border-rule pl-4';
       const body = node.querySelector<HTMLElement>('[data-evidence-body]');
       for (const block of body ? [...body.children] : []) {
         if (!(block instanceof HTMLElement)) continue;
+        // Translation blocks carry their number as data-num; other layouts show "Ḥadīth N" in text.
+        if (block.dataset.num) {
+          entry.children.push(make(block, `Ḥadīth ${block.dataset.num}`));
+          continue;
+        }
         const match = clean(block).match(HADITH_NUMBER);
         if (match) entry.children.push(make(block, match[0]));
       }
@@ -129,10 +136,6 @@ const listClass = 'border-l border-rule pl-4';
         item.append(row);
 
         if (!entry.children.length) {
-          const spacer = document.createElement('span');
-          spacer.className = 'h-11 w-11 shrink-0';
-          spacer.setAttribute('aria-hidden', 'true');
-          row.append(spacer);
           container.append(item);
           return;
         }

@@ -13,7 +13,7 @@ interface Props {
 const { narrator, isnad, num, numHref, grade, gradeHref } = Astro.props;
 ---
 
-<div class="space-y-2" data-hadith>
+<div class="space-y-2" data-hadith data-num={num}>
   <p class="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-ink-soft">Translation</p>
   <div class="border-l-2 border-rule pl-4">
     <p class="meta">
