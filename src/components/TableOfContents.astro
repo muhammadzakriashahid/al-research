@@ -40,85 +40,132 @@ const listClass = 'border-l border-rule pl-4';
   const PART_CLASS =
     'block py-1.5 text-sm leading-snug text-ink-soft no-underline hover:text-accent aria-[current=location]:text-accent';
 
-  const prose = document.querySelector('.prose');
-  const parts = prose ? [...prose.querySelectorAll<HTMLHeadingElement>('h2, h3')] : [];
+  interface Entry {
+    el: HTMLElement;
+    label: string;
+    children: Entry[];
+  }
 
-  if (!parts.length) {
+  const HADITH_NUMBER = /Ḥadīth\s+\d\w*(?:,\s*\d+\w*)*/;
+  const clean = (el: Element) => el.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+  let nextId = 0;
+  const idFor = (el: HTMLElement) => {
+    el.id ||= `toc-${++nextId}`;
+    return el.id;
+  };
+
+  // Flat, document-ordered list of every entry; used for scroll tracking.
+  const targets: Entry[] = [];
+  const make = (el: HTMLElement, label: string) => {
+    const entry: Entry = { el, label, children: [] };
+    idFor(el);
+    targets.push(entry);
+    return entry;
+  };
+
+  // Tree: section (h2) → surah/verse card → tafsir card or hadith numbers.
+  const sections: Entry[] = [];
+  const prose = document.querySelector('.prose');
+  const nodes = prose ? [...prose.querySelectorAll<HTMLElement>('h2, h3, [data-evidence-card]')] : [];
+  let section: Entry | null = null;
+  let parent: Entry | null = null;
+
+  for (const node of nodes) {
+    if (node.tagName === 'H2') {
+      section = make(node, clean(node));
+      sections.push(section);
+      parent = null;
+      continue;
+    }
+
+    if (node.tagName === 'H3') {
+      if (node.closest('[data-evidence-card]')) continue;
+      parent = make(node, clean(node));
+      (section ? section.children : sections).push(parent);
+      continue;
+    }
+
+    const title = node.querySelector<HTMLElement>('h3');
+    if (!title) continue;
+    const entry = make(title, clean(title));
+
+    if (node.dataset.badge === 'TAFSĪR' && parent) {
+      parent.children.push(entry);
+      continue;
+    }
+
+    (section ? section.children : sections).push(entry);
+    parent = entry;
+
+    if (node.dataset.badge === 'ḤADĪTH') {
+      const body = node.querySelector<HTMLElement>('[data-evidence-body]');
+      for (const block of body ? [...body.children] : []) {
+        if (!(block instanceof HTMLElement)) continue;
+        const match = clean(block).match(HADITH_NUMBER);
+        if (match) entry.children.push(make(block, match[0]));
+      }
+    }
+  }
+
+  const roots = document.querySelectorAll<HTMLOListElement>('[data-toc-list]');
+
+  if (!targets.length) {
     document.querySelectorAll('[data-toc-root]').forEach((el) => el.remove());
   } else {
-    parts.forEach((part, index) => {
-      part.id ||= `part-${index + 1}`;
-    });
-
-    const makeLink = (part: HTMLElement, className: string) => {
-      const link = document.createElement('a');
-      link.href = `#${part.id}`;
-      link.className = className;
-      link.dataset.tocLink = '';
-      link.textContent = part.textContent?.trim() ?? '';
-      return link;
-    };
-
-    // Sections (h2) hold their parts (h3) as a nested list.
-    document.querySelectorAll<HTMLOListElement>('[data-toc-list]').forEach((list) => {
-      let section: HTMLLIElement | null = null;
-      parts.forEach((part) => {
+    // Every level with children gets a chevron that collapses its nested list.
+    let group = 0;
+    const render = (container: HTMLOListElement, entries: Entry[], depth: number) => {
+      entries.forEach((entry) => {
         const item = document.createElement('li');
-        if (part.tagName === 'H2') {
-          item.append(makeLink(part, ITEM_CLASS));
-          list.append(item);
-          section = item;
+        const row = document.createElement('div');
+        row.className = 'flex items-start gap-1';
+
+        const link = document.createElement('a');
+        link.href = `#${entry.el.id}`;
+        link.className = `min-w-0 flex-1 ${depth ? PART_CLASS : ITEM_CLASS}`;
+        link.dataset.tocLink = '';
+        link.textContent = entry.label;
+        row.append(link);
+        item.append(row);
+
+        if (!entry.children.length) {
+          const spacer = document.createElement('span');
+          spacer.className = 'h-11 w-11 shrink-0';
+          spacer.setAttribute('aria-hidden', 'true');
+          row.append(spacer);
+          container.append(item);
           return;
         }
-        item.append(makeLink(part, PART_CLASS));
-        if (section) {
-          let children = section.querySelector('ol');
-          if (!children) {
-            children = document.createElement('ol');
-            children.className = 'mb-2 ml-1 border-l border-rule pl-3';
-            section.append(children);
-          }
-          children.append(item);
-        } else {
-          list.append(item);
-        }
+
+        group += 1;
+        const children = document.createElement('ol');
+        children.id = `toc-group-${group}`;
+        children.className = 'mb-2 ml-1 border-l border-rule pl-3';
+        render(children, entry.children, depth + 1);
+
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.setAttribute('aria-controls', children.id);
+        toggle.setAttribute('aria-label', 'Show or hide sub-items');
+        toggle.className =
+          '-my-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-ink-soft hover:text-accent focus-visible:outline-2 focus-visible:outline-accent';
+        toggle.innerHTML =
+          '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition-transform duration-200 motion-reduce:transition-none"><path d="m6 9 6 6 6-6"/></svg>';
+        row.append(toggle);
+
+        toggle.addEventListener('click', () => {
+          const open = toggle.getAttribute('aria-expanded') !== 'true';
+          toggle.setAttribute('aria-expanded', String(open));
+          children.hidden = !open;
+          toggle.firstElementChild?.classList.toggle('-rotate-90', !open);
+        });
+
+        item.append(children);
+        container.append(item);
       });
-    });
-
-    // Each section with parts gets a chevron that collapses its nested list.
-    let group = 0;
-    document.querySelectorAll<HTMLLIElement>('[data-toc-list] > li').forEach((item) => {
-      const link = item.querySelector<HTMLAnchorElement>(':scope > a');
-      const children = item.querySelector<HTMLOListElement>(':scope > ol');
-      if (!link || !children) return;
-
-      group += 1;
-      children.id = `toc-parts-${group}`;
-
-      const row = document.createElement('div');
-      row.className = 'flex items-start gap-1';
-      link.classList.add('min-w-0', 'flex-1');
-
-      const toggle = document.createElement('button');
-      toggle.type = 'button';
-      toggle.setAttribute('aria-expanded', 'true');
-      toggle.setAttribute('aria-controls', children.id);
-      toggle.setAttribute('aria-label', 'Show or hide parts');
-      toggle.className =
-        '-my-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-ink-soft hover:text-accent focus-visible:outline-2 focus-visible:outline-accent';
-      toggle.innerHTML =
-        '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition-transform duration-200 motion-reduce:transition-none"><path d="m6 9 6 6 6-6"/></svg>';
-
-      link.replaceWith(row);
-      row.append(link, toggle);
-
-      toggle.addEventListener('click', () => {
-        const open = toggle.getAttribute('aria-expanded') !== 'true';
-        toggle.setAttribute('aria-expanded', String(open));
-        children.hidden = !open;
-        toggle.firstElementChild?.classList.toggle('-rotate-90', !open);
-      });
-    });
+    };
+    roots.forEach((list) => render(list, sections, 0));
 
     const links = document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]');
     // Hashes stay percent-encoded for non-ASCII headings (e.g. aḥādīth), while element ids are decoded.
@@ -131,13 +178,16 @@ const listClass = 'border-l border-rule pl-4';
       });
     };
 
-    // The current part is the last heading that has scrolled past a line near the top.
+    // The current item is the last target that has scrolled past a line near the top.
+    // Collapsed targets have no layout box and are skipped.
     let frame = 0;
     const update = () => {
       frame = 0;
       const line = window.innerHeight * 0.25;
-      const passed = parts.filter((part) => part.getBoundingClientRect().top <= line);
-      setCurrent(passed.length ? passed[passed.length - 1].id : '');
+      const passed = targets.filter(
+        (t) => t.el.getClientRects().length > 0 && t.el.getBoundingClientRect().top <= line,
+      );
+      setCurrent(passed.length ? passed[passed.length - 1].el.id : '');
     };
     window.addEventListener(
       'scroll',
