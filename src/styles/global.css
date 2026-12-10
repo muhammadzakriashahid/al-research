@@ -55,6 +55,7 @@
   --color-highlight: #c4e8d2;
   --color-highlight-ink: #1d1c1a;
   --color-highlight-amber: #f2d98f;
+  --color-highlight-daif: #dac9b5;
 }
 
 :root[data-theme="dark"] {
@@ -71,6 +72,7 @@
   --color-highlight: #24513a;
   --color-highlight-ink: #ece8df;
   --color-highlight-amber: #5a4718;
+  --color-highlight-daif: #514230;
   color-scheme: dark;
 }
 
@@ -144,6 +146,11 @@ mark {
 /* Amber marks commentary and scholarly notes. */
 mark.hl-amber {
   background-color: var(--color-highlight-amber);
+}
+
+/* Daif narrations use the grade colour, matching the ḌAʿĪF pill. */
+mark.hl-daif {
+  background-color: var(--color-highlight-daif);
 }
 
 /* Reading view: serif body, mono code, accent links, no decorative chrome. */
