@@ -55,7 +55,7 @@
   --color-highlight: #c4e8d2;
   --color-highlight-ink: #1d1c1a;
   --color-highlight-amber: #f2d98f;
-  --color-highlight-daif: #dac9b5;
+  --color-highlight-daif: #f0cbbf;
 }
 
 :root[data-theme="dark"] {
@@ -72,7 +72,7 @@
   --color-highlight: #24513a;
   --color-highlight-ink: #ece8df;
   --color-highlight-amber: #5a4718;
-  --color-highlight-daif: #514230;
+  --color-highlight-daif: #e8907a;
   color-scheme: dark;
 }
 
@@ -148,9 +148,10 @@ mark.hl-amber {
   background-color: var(--color-highlight-amber);
 }
 
-/* Daif narrations use the grade colour, matching the ḌAʿĪF pill. */
+/* Daif narrations use the Mawḍūʿ pill's rust accent. Dark ink keeps contrast on both tones. */
 mark.hl-daif {
   background-color: var(--color-highlight-daif);
+  color: #1d1c1a;
 }
 
 /* Reading view: serif body, mono code, accent links, no decorative chrome. */
