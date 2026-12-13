@@ -57,6 +57,7 @@
   --color-highlight-amber: #f2d98f;
   --color-highlight-daif: #362822;
   --color-highlight-daif-ink: #e8907a;
+  --color-highlight-soft: #CDE3A8;
 }
 
 :root[data-theme="dark"] {
@@ -75,6 +76,7 @@
   --color-highlight-amber: #5a4718;
   --color-highlight-daif: #5a2418;
   --color-highlight-daif-ink: #f6c3b3;
+  --color-highlight-soft: #56733d;
   color-scheme: dark;
 }
 
@@ -163,6 +165,11 @@ mark.hl-amber {
 mark.hl-daif {
   background-color: var(--color-highlight-daif);
   color: var(--color-highlight-daif-ink);
+}
+
+/* Soft green for the weak-narration section: a lighter band than the default highlight. */
+mark.hl-soft {
+  background-color: var(--color-highlight-soft);
 }
 
 /* Reading view: serif body, mono code, accent links, no decorative chrome. */
