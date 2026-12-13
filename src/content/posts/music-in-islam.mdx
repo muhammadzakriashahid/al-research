@@ -12,7 +12,6 @@ import ArabicText from '../../components/ArabicText.astro';
 import Translation from '../../components/Translation.astro';
 import Qa from '../../components/Qa.astro';
 import BookChecklist from '../../components/BookChecklist.astro';
-import GradePill from '../../components/GradePill.astro';
 
 <BookChecklist books={[
   { title: 'Ṣaḥīḥ al-Bukhārī', url: 'https://drive.google.com/drive/folders/1uzNgF5m1ivFQeJmb6F8ot_jWScRNZhpo?usp=drive_link' },
@@ -38,7 +37,8 @@ import GradePill from '../../components/GradePill.astro';
 <EvidenceCard
   badge="QUR'ĀN"
   title="31. Surah Luqman · 31:6"
-  meta="Saheeh International · Al-Hilali & Khan · Dr. Mustafa Khattab, The Clear Quran"
+  href="https://quran.com/luqman/6"
+  meta="Makkan · revealed c. 616 CE"
 >
 
   <ArabicText tone="lavender">
@@ -158,7 +158,8 @@ This frivolous talk misguides others by distracting them from beneficial talk, b
 <EvidenceCard
   badge="QUR'ĀN"
   title="17. Surah Al-Isra · 17:64"
-  meta="Saheeh International · Al-Hilali & Khan · Dr. Mustafa Khattab, The Clear Quran"
+  href="https://quran.com/al-isra/64"
+  meta="Makkan · revealed c. 618 CE"
 >
 
 <ArabicText tone="lavender">
@@ -298,7 +299,8 @@ And sufficient is Allah as a guardian for the one who puts his trust in Him and 
 <EvidenceCard
   badge="QUR'ĀN"
   title="53. Surah An-Najm · The Star · 53:59–62"
-  meta="Dr. Mustafa Khattab, The Clear Quran · Saheeh International · Al-Hilali & Khan"
+  href="https://quran.com/an-najm/59-62"
+  meta="Makkan · revealed c. 615 CE"
 >
 
 <ArabicText>
@@ -564,7 +566,7 @@ While you are Samidun. <mark>Sufyan Ath-Thawri reported that his father narrated
 >
 
 <span class="block">
-  <span class="text-ink-soft">Ḥadīth 21009</span> <GradePill grade="sahih" />
+  <span class="text-ink-soft">Ḥadīth 21009</span>
   <ArabicText>
   أَخْبَرَنَا أَبُو الْحُسَيْنِ بْنُ بِشْرَانَ ، أَنْبَأَنَا الْحُسَيْنُ بْنُ صَفْوَانَ ، حَدَّثَنَا ابْنُ أَبِي الدُّنْيَا ، حَدَّثَنَا أَبُو خَيْثَمَةَ ، حَدَّثَنَا بِشْرُ بْنُ السَّرِيِّ ، عَنْ عَبْدِ الْعَزِيزِ الْمَاجِشُونِ ، عَنْ عَبْدِ اللَّهِ بْنِ دِينَارٍ قَالَ : مَرَّ ابْنُ عُمَرَ بِجَارِيَةٍ صَغِيرَةٍ تُغَنِّي ، فَقَالَ : « لَوْ تَرَكَ الشَّيْطَانُ أَحَدًا لَتَرَكَ هَذِهِ » . [صَحِيحٌ]
   </ArabicText>
@@ -574,7 +576,7 @@ While you are Samidun. <mark>Sufyan Ath-Thawri reported that his father narrated
 </span>
 
 <span class="block border-t border-rule mt-4 pt-4">
-  <span class="text-ink-soft">Ḥadīth 21010</span> <GradePill grade="hasan" />
+  <span class="text-ink-soft">Ḥadīth 21010</span>
   <ArabicText>
   أَخْبَرَنَا أَبُو زَكَرِيَّا بْنُ أَبِي إِسْحَاقَ ، حَدَّثَنَا أَبُو الْعَبَّاسِ الْأَصَمُّ ، أَنْبَأَنَا مُحَمَّدُ بْنُ عَبْدِ اللَّهِ بْنِ عَبْدِ الْحَكَمِ ، أَنْبَأَنَا ابْنُ وَهْبٍ ، عَنْ عَمْرِو بْنِ الْحَارِثِ ، أَنَّ بَكْرَ بْنَ الْأَشَجِّ حَدَّثَهُ ، أَنَّ أُمَّ عَلْقَمَةَ مَوْلَاةَ عَائِشَةَ أَخْبَرَتْهُ : أَنَّ بَنَاتِ أَخِي عَائِشَةَ رَضِيَ اللَّهُ عَنْهَا خُفِضْنَ فَأَلِمْنَ ذَلِكَ ، فَقِيلَ لِعَائِشَةَ : يَا أُمَّ الْمُؤْمِنِينَ ، أَلَا نَدْعُو لَهُنَّ مَنْ يُلْهِيهِنَّ ؟ قَالَتْ : بَلَى ، قَالَتْ : فَأُرْسِلَ إِلَى فُلَانٍ الْمُغَنِّي فَأَتَاهُمْ ، فَمَرَّتْ بِهِ عَائِشَةُ رَضِيَ اللَّهُ عَنْهَا فِي الْبَيْتِ فَرَأَتْهُ يَتَغَنَّى وَيُحَرِّكُ رَأْسَهُ طَرَبًا ، وَكَانَ ذَا شَعْرٍ كَثِيرٍ ، فَقَالَتْ عَائِشَةُ رَضِيَ اللَّهُ عَنْهَا : أُفٍّ ، شَيْطَانٌ ، أَخْرِجُوهُ ، أَخْرِجُوهُ فَأَخْرَجُوهُ . [حَسَنٌ]
   </ArabicText>
