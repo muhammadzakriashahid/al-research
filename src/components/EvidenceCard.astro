@@ -55,10 +55,15 @@ const uid = crypto.randomUUID().slice(0, 8);
     const label = card.querySelector<HTMLElement>('[data-evidence-label]');
     if (!toggle || !body) return;
 
-    const hadiths = body.querySelectorAll('[data-hadith]').length;
+    const items = body.querySelectorAll<HTMLElement>('[data-hadith]');
+    const hadiths = items.length;
     if (count && hadiths > 0) {
           const unit = card.dataset.countUnit ?? 'hadith';
-          count.textContent = `${hadiths} ${unit}${hadiths === 1 ? '' : 's'}`;
+          // Qur'an cards repeat each translator per verse; count distinct translators.
+          const shown = unit === 'translation'
+            ? new Set(Array.from(items, (item) => item.dataset.narrator)).size
+            : hadiths;
+          count.textContent = `${shown} ${unit}${shown === 1 ? '' : 's'}`;
     }
 
     const setExpanded = (expanded: boolean) => {
