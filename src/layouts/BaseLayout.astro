@@ -42,15 +42,15 @@ const driveUrl = 'https://drive.google.com/drive/folders/1Mc2e2LyruDaC3H_V6K3JIA
        <a href="/" class="text-xl tracking-tight no-underline">{siteName}</a>
        <nav class="meta flex flex-wrap items-center justify-start gap-x-4 gap-y-2 sm:justify-end md:gap-6">
 
-          <a href="/contact" class="flex items-center gap-1.5 no-underline hover:text-accent">
+          <a href="/contact" class="nav-hit flex items-center gap-1.5 no-underline hover:text-accent">
             <Mail size={16} aria-hidden="true" />
             <span>Contact</span>
           </a>
-          <button id="arabic-font-toggle" type="button" role="switch" aria-checked="false" class="arabic-toggle">
+          <button id="arabic-font-toggle" type="button" role="switch" aria-checked="false" class="arabic-toggle nav-hit">
             <span id="arabic-font-name">Uthmani</span>
             <span class="arabic-switch" aria-hidden="true"><span class="arabic-switch-thumb"></span></span>
           </button>
-          <button id="theme-toggle" type="button" class="relative flex h-[18px] w-[18px] cursor-pointer items-center justify-center bg-transparent p-0 hover:text-accent">
+          <button id="theme-toggle" type="button" class="nav-hit relative flex h-[18px] w-[18px] cursor-pointer items-center justify-center bg-transparent p-0 hover:text-accent">
             <span data-icon="sun" class="absolute inset-0 flex items-center justify-center"><Sun size={18} aria-hidden="true" /></span>
             <span data-icon="moon" class="absolute inset-0 flex items-center justify-center"><Moon size={18} aria-hidden="true" /></span>
           </button>
@@ -173,8 +173,9 @@ const driveUrl = 'https://drive.google.com/drive/folders/1Mc2e2LyruDaC3H_V6K3JIA
         }
       }
       @media (max-width: 639px) {
-        .arabic-toggle {
+        .nav-hit {
           min-height: 44px;
+          min-width: 44px;
         }
         .arabic-switch {
           width: 44px;
