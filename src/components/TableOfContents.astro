@@ -27,7 +27,7 @@ const listClass = 'border-l border-rule pl-4';
     <nav
       data-toc-root
       aria-label="Sections"
-      class="hidden lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-8rem)] lg:self-start lg:overflow-y-auto"
+      class="hidden lg:sticky lg:top-[8.5rem] lg:block lg:max-h-[calc(100vh-9.5rem)] lg:self-start lg:overflow-y-auto"
     >
       <ol data-toc-list class={listClass}></ol>
     </nav>
@@ -181,6 +181,16 @@ const listClass = 'border-l border-rule pl-4';
       });
     };
 
+    // Keep the active link inside its own scrolling nav; the page itself never moves.
+    const keepInView = (link: HTMLAnchorElement) => {
+      const box = link.closest<HTMLElement>('nav[aria-label="Sections"]');
+      if (!box || box.clientHeight === 0) return;
+      const b = box.getBoundingClientRect();
+      const l = link.getBoundingClientRect();
+      if (l.top < b.top) box.scrollTop -= b.top - l.top + 8;
+      else if (l.bottom > b.bottom) box.scrollTop += l.bottom - b.bottom + 8;
+    };
+
     // The current item is the last target that has scrolled past a line near the top.
     // Collapsed targets have no layout box and are skipped.
     let frame = 0;
@@ -190,7 +200,12 @@ const listClass = 'border-l border-rule pl-4';
       const passed = targets.filter(
         (t) => t.el.getClientRects().length > 0 && t.el.getBoundingClientRect().top <= line,
       );
-      setCurrent(passed.length ? passed[passed.length - 1].el.id : '');
+      const currentId = passed.length ? passed[passed.length - 1].el.id : '';
+      setCurrent(currentId);
+      // Mobile dropdown links are hidden on desktop; keepInView skips them.
+      links.forEach((link) => {
+        if (idOf(link) === currentId) keepInView(link);
+      });
     };
     window.addEventListener(
       'scroll',

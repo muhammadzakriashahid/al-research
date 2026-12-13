@@ -36,6 +36,15 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "IndoPak Nastaleeq";
+  src: url("/fonts/indopak-nastaleeq.woff2") format("woff2"),
+    url("/fonts/indopak-nastaleeq.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 @theme {
   --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -96,6 +105,11 @@
     letter-spacing: -0.02em;
   }
 
+  /* Keep anchored targets clear of the sticky header. */
+  [id] {
+    scroll-margin-top: 8.5rem;
+  }
+
   p, li, blockquote {
     text-wrap: pretty;
   }
@@ -123,6 +137,11 @@
   *::-webkit-scrollbar {
     display: none;
   }
+}
+
+/* Optional IndoPak Nastaleeq for Arabic text. Unlayered so it beats the utility classes. */
+:root[data-arabic-font='indopak'] [lang='ar'] {
+  font-family: "IndoPak Nastaleeq", serif;
 }
 
 @layer components {
