@@ -172,6 +172,24 @@ const driveUrl = 'https://drive.google.com/drive/folders/1Mc2e2LyruDaC3H_V6K3JIA
           transition: none;
         }
       }
+      @media (max-width: 639px) {
+        .arabic-toggle {
+          min-height: 44px;
+          font-size: 1rem;
+          line-height: 1.5rem;
+        }
+        .arabic-switch {
+          width: 44px;
+          height: 24px;
+        }
+        .arabic-switch-thumb {
+          width: 18px;
+          height: 18px;
+        }
+        .arabic-toggle[aria-checked='true'] .arabic-switch-thumb {
+          transform: translateX(20px);
+        }
+      }
       :root[data-theme='dark'] .brand-github {
         fill: #ffffff;
       }
