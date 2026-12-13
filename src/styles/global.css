@@ -112,6 +112,15 @@
   a {
     color: inherit;
   }
+
+  /* Hide scrollbars but keep scrolling (page, TOC, popover, code blocks). */
+  * {
+    scrollbar-width: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 @layer components {
