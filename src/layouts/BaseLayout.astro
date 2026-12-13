@@ -46,8 +46,8 @@ const driveUrl = 'https://drive.google.com/drive/folders/1Mc2e2LyruDaC3H_V6K3JIA
             <Mail size={16} aria-hidden="true" />
             <span>Contact</span>
           </a>
-          <button id="arabic-font-toggle" type="button" role="switch" aria-checked="false" title="Use IndoPak Nastaleeq for Arabic text" class="arabic-toggle">
-            <span>IndoPak</span>
+          <button id="arabic-font-toggle" type="button" role="switch" aria-checked="false" class="arabic-toggle">
+            <span id="arabic-font-name">Uthmani</span>
             <span class="arabic-switch" aria-hidden="true"><span class="arabic-switch-thumb"></span></span>
           </button>
           <button id="theme-toggle" type="button" class="relative flex h-[18px] w-[18px] cursor-pointer items-center justify-center bg-transparent p-0 hover:text-accent">
@@ -62,10 +62,14 @@ const driveUrl = 'https://drive.google.com/drive/folders/1Mc2e2LyruDaC3H_V6K3JIA
     </main>
     <script>
       const arabicToggle = document.getElementById('arabic-font-toggle');
+      const arabicFontName = document.getElementById('arabic-font-name');
 
       const syncArabicFont = () => {
         const isIndopak = document.documentElement.dataset.arabicFont === 'indopak';
         arabicToggle?.setAttribute('aria-checked', String(isIndopak));
+        const name = isIndopak ? 'IndoPak' : 'Uthmani';
+        if (arabicFontName) arabicFontName.textContent = name;
+        arabicToggle?.setAttribute('title', `Active Arabic font: ${name}. Click to switch.`);
       };
 
       syncArabicFont();
