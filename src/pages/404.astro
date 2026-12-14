@@ -10,21 +10,37 @@ const recent = (await getPublishedPosts()).slice(0, 3);
 <BaseLayout title="Page not found" description="This page could not be found.">
   <section class="pt-10 pb-16 md:pt-16">
     <p class="meta">Error 404 · Page not found</p>
-    <div class="mt-6 flex items-center gap-10 md:gap-20">
-      <p class="font-serif text-[7rem] leading-none italic text-accent md:text-[10rem]" aria-hidden="true">404</p>
+    <div class="mt-6 flex items-center justify-between gap-3 md:gap-20">
+      <p class="font-serif text-[clamp(4.5rem,23vw,7rem)] leading-none italic text-accent md:text-[10rem]" aria-hidden="true">404</p>
       <svg
-        viewBox="0 0 120 120"
-        class="group mb-2 size-24 shrink-0 text-ink-soft md:size-36"
+        viewBox="0 0 440 250"
+        class="mb-1 w-[clamp(7rem,40vw,25rem)] shrink-0 text-ink-soft"
         fill="none"
-        aria-hidden="true"
+        role="img"
+        aria-labelledby="archive-cat-title"
       >
-        <circle cx="60" cy="60" r="56" stroke="currentColor" stroke-width="1" opacity=".35" />
-        <circle cx="60" cy="60" r="49" stroke="currentColor" stroke-width="2.5" stroke-dasharray="0.6 4.5" opacity=".6" />
-        <g class="origin-center transition-transform duration-700 ease-out group-hover:rotate-[35deg]">
-          <path d="M60 22 L66 60 L54 60 Z" fill="var(--color-accent)" />
-          <path d="M60 98 L54 60 L66 60 Z" fill="currentColor" opacity=".35" />
-        </g>
-        <circle cx="60" cy="60" r="3.5" fill="var(--color-paper)" stroke="currentColor" stroke-width="1.5" />
+        <title id="archive-cat-title">A curious cat peeking over a line</title>
+        <path d="M262 153c28-4 34-36 53-56 17-19 31-19 48-8 15 10 27 15 43 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 12" opacity=".7" />
+        <path d="m361 70 62-34-34 66-11-25-17-7Z" fill="var(--color-paper)" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" />
+        <path d="m378 77 45-41-29 31m-6 35 4-35" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M63 74c-2-14 5-26 17-27 12-1 20 8 19 19-1 14-14 18-14 32" stroke="var(--color-accent)" stroke-width="4" stroke-linecap="round" />
+        <circle cx="85" cy="111" r="4" fill="var(--color-accent)" />
+        <path d="m51 134 14 13m-29 1 19 8" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+        <path d="M18 216h404" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+        <path d="M137 215c-5-23 0-43 11-61l12-58c3-14 9-17 16-7l31 35c18-6 37-6 56 0l31-34c9-10 15-7 18 8l13 57c12 18 17 39 12 60Z" fill="var(--color-paper)" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="m165 105 3 35 29-20m94-15-3 35-29-20" stroke="var(--color-rule)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="m169 111 22 17m-20-4 18 15m-16-2 13 12m109-38-22 17m20-4-18 15m16-2-13 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".8" />
+        <path d="m202 112 4 12m14-11 2 12m17-12 1 12m16-12-2 12m16-12-4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        <circle cx="198" cy="180" r="22" fill="var(--color-card)" stroke="currentColor" stroke-width="4" />
+        <circle cx="272" cy="180" r="22" fill="var(--color-card)" stroke="currentColor" stroke-width="4" />
+        <ellipse cx="204" cy="182" rx="9" ry="13" fill="var(--color-ink)" />
+        <ellipse cx="278" cy="182" rx="9" ry="13" fill="var(--color-ink)" />
+        <circle cx="207" cy="176" r="3" fill="var(--color-card)" />
+        <circle cx="281" cy="176" r="3" fill="var(--color-card)" />
+        <path d="m228 202 7-4 7 4-7 5-7-5Zm7 5v5m0 0c-5 5-10 4-14 1m14-1c5 5 10 4 14 1" stroke="var(--color-accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="m224 204-34-4m34 11-36 5m72-12 34-4m-34 11 36 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M145 211c-13-8-28-12-39-7-9 4-12 14-7 22 5 8 16 8 22 1 5 8 15 8 21 1 7 6 18 2 20-8l-1-8m174 0c13-8 28-12 39-7 9 4 12 14 7 22-5 8-16 8-22 1-5 8-15 8-21 1-7 6-18 2-20-8l1-8" fill="var(--color-paper)" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M112 216c-2 4-1 8 2 10m21-10c-2 4-1 8 2 10m193-10c2 4 1 8-2 10m-21-10c2 4 1 8-2 10" stroke="var(--color-accent)" stroke-width="2.5" stroke-linecap="round" />
       </svg>
     </div>
     <h1 class="mt-8 max-w-[22ch] text-4xl leading-[1.15] md:text-5xl">This page is not in the archive</h1>
